@@ -17,7 +17,12 @@ import {
   ShuffleBoxBonusItem,
 } from '../../types';
 import { QuizChrome } from '../QuizChrome';
-import { NumberCircleBadge, StickerImg, useSafeSvgId } from './bonusShared';
+import {
+  BonusCelebrationOverlay,
+  NumberCircleBadge,
+  StickerImg,
+  useSafeSvgId,
+} from './bonusShared';
 
 interface ShuffleBoxQuizProps {
   quiz: ShuffleBoxBonusItem;
@@ -105,7 +110,9 @@ interface ShuffleHouseOrBoxProps {
   hiddenSrc: string;
   emojiLiftPx: number;
   emojiScale: number;
+  emojiZIndex?: number;
   isWinnerGlow: boolean;
+  noBoxWhiteHalo?: boolean;
 }
 
 const ShuffleHouseOrBox: React.FC<ShuffleHouseOrBoxProps> = ({
@@ -114,7 +121,9 @@ const ShuffleHouseOrBox: React.FC<ShuffleHouseOrBoxProps> = ({
   hiddenSrc,
   emojiLiftPx,
   emojiScale,
+  emojiZIndex = 2,
   isWinnerGlow,
+  noBoxWhiteHalo = false,
 }) => {
   const bodyId = useSafeSvgId('box-body');
   const ribbonId = useSafeSvgId('box-ribbon');
@@ -145,10 +154,10 @@ const ShuffleHouseOrBox: React.FC<ShuffleHouseOrBoxProps> = ({
             left: '50%',
             top: 124 + emojiLiftPx,
             transform: `translate(-50%, -50%) scale(${emojiScale})`,
-            zIndex: 2,
+            zIndex: emojiZIndex,
           }}
         >
-          <StickerImg src={hiddenSrc} size={244} outlinePx={7} />
+          <StickerImg src={hiddenSrc} size={252} outlinePx={2.5} />
         </div>
       )}
 
@@ -164,7 +173,11 @@ const ShuffleHouseOrBox: React.FC<ShuffleHouseOrBoxProps> = ({
             objectFit: 'contain',
             zIndex: 3,
             filter: isWinnerGlow
-              ? 'drop-shadow(0 0 8px #FFFFFF) drop-shadow(0 0 28px rgba(255, 225, 53, 0.98)) drop-shadow(0 16px 26px rgba(0,0,0,0.42))'
+              ? noBoxWhiteHalo
+                ? 'drop-shadow(0 0 28px rgba(255, 225, 53, 0.98)) drop-shadow(0 16px 26px rgba(0,0,0,0.42))'
+                : 'drop-shadow(0 0 8px #FFFFFF) drop-shadow(0 0 28px rgba(255, 225, 53, 0.98)) drop-shadow(0 16px 26px rgba(0,0,0,0.42))'
+              : noBoxWhiteHalo
+              ? 'drop-shadow(0 14px 24px rgba(0,0,0,0.34))'
               : 'drop-shadow(0 0 6px #FFFFFF) drop-shadow(0 14px 24px rgba(0,0,0,0.38))',
           }}
         />
@@ -243,8 +256,8 @@ export const ShuffleBoxQuiz: React.FC<ShuffleBoxQuizProps> = ({ quiz }) => {
           [0, 2],
         ] as Array<[BoxSlotIndex, BoxSlotIndex]>);
 
-  const swapWindowStart = 105;
-  const swapWindowEnd = Math.max(swapWindowStart + 60, preFrames - 10);
+  const swapWindowStart = 96;
+  const swapWindowEnd = Math.max(swapWindowStart + 60, preFrames - 6);
   const swapDuration = (swapWindowEnd - swapWindowStart) / swaps.length;
 
   const boxAtSlot: [number, number, number] = [0, 1, 2];
@@ -408,7 +421,7 @@ export const ShuffleBoxQuiz: React.FC<ShuffleBoxQuizProps> = ({ quiz }) => {
           const x1 = SLOT_X[toSlot];
           x = interpolate(activeSwapP, [0, 1], [x0, x1]);
           const arcSign = fromSlot < toSlot ? -1 : 1;
-          y = BASE_Y + arcSign * 94 * Math.sin(activeSwapP * Math.PI);
+          y = BASE_Y + arcSign * 108 * Math.sin(activeSwapP * Math.PI);
           arcScale = 1 + arcSign * -0.08 * Math.sin(activeSwapP * Math.PI);
           zIndex = arcSign < 0 ? 12 : 3;
         }
@@ -417,14 +430,14 @@ export const ShuffleBoxQuiz: React.FC<ShuffleBoxQuizProps> = ({ quiz }) => {
           isTarget && !badgesShow
             ? peekEmojiLift
             : isTarget && isRevealed
-            ? interpolate(revealSpring, [0, 1], [142, -148])
+            ? interpolate(revealSpring, [0, 1], [142, -206])
             : 142;
 
         const emojiScale =
           isTarget && !badgesShow
             ? peekEmojiScale
             : isTarget && isRevealed
-            ? interpolate(revealSpring, [0, 1], [0, 1.14])
+            ? interpolate(revealSpring, [0, 1], [0, 1.24])
             : 0;
 
         const boxOpacity =
@@ -452,7 +465,11 @@ export const ShuffleBoxQuiz: React.FC<ShuffleBoxQuizProps> = ({ quiz }) => {
               hiddenSrc={hiddenSrc}
               emojiLiftPx={emojiLift}
               emojiScale={emojiScale}
+              emojiZIndex={isTarget && isRevealed ? 9 : 2}
               isWinnerGlow={isRevealed && isTarget}
+              noBoxWhiteHalo={
+                quiz.chromeVariant === 'project6' || quiz.voiceCuePrefix === 'EP6_Q'
+              }
             />
           </div>
         );
@@ -483,6 +500,10 @@ export const ShuffleBoxQuiz: React.FC<ShuffleBoxQuizProps> = ({ quiz }) => {
             </div>
           );
         })}
+
+      {isRevealed && (
+        <BonusCelebrationOverlay startFrame={timing.revealStartFrame} />
+      )}
     </QuizChrome>
   );
 };

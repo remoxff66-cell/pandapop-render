@@ -26,8 +26,12 @@ import { BrandBackground, WatermarkTextureLayer } from './BrandBackground';
 import { buildJigsawPath, NumberCircleBadge } from './bonus/bonusShared';
 import {
   GuessWordSerialBadge,
+  PROJECT6_HEADER_FONT,
+  Project6NumberHighlightBox,
+  Project6SerialBadge,
   renderCartoonWord,
   renderGuessWordHeaderWord,
+  renderProject6HeaderWord,
   renderSuperheroThemedWord,
   SuperheroSerialBadge,
 } from './QuizChrome';
@@ -321,6 +325,7 @@ const MiniPreviewChrome: React.FC<{
   progress: number;
   isSuperhero?: boolean;
   isGuessTheWord?: boolean;
+  isProject6?: boolean;
   children: React.ReactNode;
 }> = ({
   serial,
@@ -331,6 +336,7 @@ const MiniPreviewChrome: React.FC<{
   progress,
   isSuperhero = false,
   isGuessTheWord = false,
+  isProject6 = false,
   children,
 }) => {
   return (
@@ -338,7 +344,9 @@ const MiniPreviewChrome: React.FC<{
       <BrandBackground
         paletteKey={palette}
         watermarkVariant={
-          isGuessTheWord
+          isProject6
+            ? 'project6'
+            : isGuessTheWord
             ? 'guess_the_word'
             : isSuperhero
             ? 'superhero'
@@ -356,7 +364,9 @@ const MiniPreviewChrome: React.FC<{
           zIndex: 20,
         }}
       >
-        {isGuessTheWord ? (
+        {isProject6 ? (
+          <Project6SerialBadge serialText={serial} difficulty="easy" />
+        ) : isGuessTheWord ? (
           <GuessWordSerialBadge serialText={serial} />
         ) : isSuperhero ? (
           <SuperheroSerialBadge serialText={serial} />
@@ -392,16 +402,29 @@ const MiniPreviewChrome: React.FC<{
         style={{
           position: 'absolute',
           left: '50%',
-          top: isGuessTheWord ? 52 : 38,
+          top: isProject6 ? 34 : isGuessTheWord ? 52 : 38,
           transform: 'translateX(-50%)',
           display: 'flex',
           alignItems: 'center',
-          gap: isGuessTheWord ? 28 : 16,
+          gap: isProject6 ? 24 : isGuessTheWord ? 28 : 16,
           whiteSpace: 'nowrap',
           zIndex: 20,
         }}
       >
-        {isGuessTheWord ? (
+        {isProject6 ? (
+          <>
+            {prefix.trim().endsWith(' 4') ? (
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 18 }}>
+                {renderProject6HeaderWord(prefix.trim().slice(0, -2), 'ice', 72)}
+                <Project6NumberHighlightBox numText="4" fontSize={72} />
+              </span>
+            ) : (
+              renderProject6HeaderWord(prefix, 'ice', 72)
+            )}
+            {renderProject6HeaderWord(highlight, 'gold', 80)}
+            {suffix ? renderProject6HeaderWord(suffix, 'ice', 72) : null}
+          </>
+        ) : isGuessTheWord ? (
           <>
             {renderGuessWordHeaderWord(prefix, 'main', 70)}
             {renderGuessWordHeaderWord(highlight, 'gold', 78)}
@@ -449,7 +472,9 @@ const MiniPreviewChrome: React.FC<{
           height: 68,
           transform: 'translateX(-50%)',
           borderRadius: 999,
-          background: isGuessTheWord
+          background: isProject6
+            ? 'linear-gradient(180deg, #6366F1 0%, #312E81 55%, #1E1B4B 100%)'
+            : isGuessTheWord
             ? 'linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 65%, #94A3B8 100%)'
             : isSuperhero
             ? 'linear-gradient(180deg, #3B82F6 0%, #1D4ED8 55%, #0A1B66 100%)'
@@ -463,7 +488,9 @@ const MiniPreviewChrome: React.FC<{
             width: '100%',
             height: '100%',
             borderRadius: 999,
-            background: isGuessTheWord
+            background: isProject6
+              ? 'linear-gradient(90deg, #0D0924 0%, #1C1147 52%, #0A193A 100%)'
+              : isGuessTheWord
               ? 'linear-gradient(90deg, #1E3A8A 0%, #312E81 55%, #4C1D95 100%)'
               : isSuperhero
               ? '#070E2E'
@@ -472,6 +499,22 @@ const MiniPreviewChrome: React.FC<{
             position: 'relative',
           }}
         >
+          {isProject6 &&
+            Array.from({ length: 16 }).map((_, idx) => (
+              <div
+                key={idx}
+                style={{
+                  position: 'absolute',
+                  left: `${4 + idx * 6.1}%`,
+                  top: idx % 2 === 0 ? 14 : 30,
+                  width: idx % 3 === 0 ? 10 : 7,
+                  height: idx % 3 === 0 ? 10 : 7,
+                  borderRadius: '50%',
+                  backgroundColor: idx % 2 === 0 ? '#FFE047' : '#38BDF8',
+                  opacity: 0.45,
+                }}
+              />
+            ))}
           <div
             style={{
               position: 'absolute',
@@ -479,12 +522,14 @@ const MiniPreviewChrome: React.FC<{
               bottom: 0,
               left: 0,
               width:
-                isSuperhero || isGuessTheWord
+                isProject6 || isSuperhero || isGuessTheWord
                   ? `${(1 - progress) * 72}%`
                   : `${28 + progress * 46}%`,
               height: '100%',
               borderRadius: 999,
-              background: isGuessTheWord
+              background: isProject6
+                ? 'linear-gradient(90deg, #10B981 0%, #06B6D4 35%, #8B5CF6 70%, #EC4899 100%)'
+                : isGuessTheWord
                 ? 'linear-gradient(90deg, #00D2FF 0%, #3A7BD5 52%, #FFD426 100%)'
                 : isSuperhero
                 ? 'linear-gradient(270deg, #00F5D4 0%, #00BBF9 36%, #7B2CBF 72%, #FFBE0B 100%)'
@@ -494,7 +539,9 @@ const MiniPreviewChrome: React.FC<{
         </div>
         <img
           src={staticFile(
-            isGuessTheWord
+            isProject6
+              ? 'project6/timer_sunflower.png'
+              : isGuessTheWord
               ? 'gtw_ep1/clues/025-rocket.png'
               : isSuperhero
               ? 'project3/heroes/cap_shield_main.png'
@@ -504,11 +551,14 @@ const MiniPreviewChrome: React.FC<{
           style={{
             position: 'absolute',
             left:
-              isSuperhero || isGuessTheWord
+              isProject6 || isSuperhero || isGuessTheWord
                 ? `${(1 - progress) * 72}%`
                 : `${28 + progress * 44}%`,
             top: '50%',
-            width: isGuessTheWord ? 88 : isSuperhero ? 92 : 122,
+            width: isProject6 ? 88 : isGuessTheWord ? 88 : isSuperhero ? 92 : 122,
+            height: isProject6 ? 88 : undefined,
+            objectFit: isProject6 ? 'contain' : undefined,
+            filter: isProject6 ? 'drop-shadow(0 6px 12px rgba(0,0,0,0.45))' : undefined,
             transform: isGuessTheWord
               ? 'translate(-50%, -50%) rotate(-135deg)'
               : 'translate(-50%, -50%)',
@@ -528,6 +578,7 @@ const Scene2GameplayMontage: React.FC<{
   const isFood = theme === 'food';
   const isSuperhero = theme === 'superhero';
   const isGtw = theme === 'guess_the_word';
+  const isP6 = theme === 'project6';
 
   // 4 cards across montage
   const cardIndex = Math.min(3, Math.floor(frame / cardDuration));
@@ -777,7 +828,247 @@ const Scene2GameplayMontage: React.FC<{
           </MiniPreviewChrome>
         )}
 
-        {!isGtw && cardIndex === 0 && isSuperhero && (() => {
+        {isP6 && cardIndex === 0 && (
+          <MiniPreviewChrome
+            serial="01"
+            palette="sky"
+            prefix="SPOT 4"
+            highlight="IMPOSTERS"
+            progress={progress}
+            isProject6
+          >
+            <div
+              style={{
+                position: 'absolute',
+                left: 76.7,
+                top: 148,
+                width: 1766.6,
+                height: 765,
+                backgroundColor: '#FFFFFF',
+                border: '12px solid #BFC5D0',
+                borderRadius: 34,
+                padding: '18px 26px',
+                boxSizing: 'border-box',
+                display: 'grid',
+                gridTemplateColumns: 'repeat(12, 1fr)',
+                gridTemplateRows: 'repeat(5, 1fr)',
+                alignItems: 'center',
+                justifyItems: 'center',
+              }}
+            >
+              {Array.from({ length: 60 }).map((_, idx) => {
+                const impMap: Record<number, string> = {
+                  8: 'project6/imposters/01_pufferfish_imp1.png',
+                  21: 'project6/imposters/01_pufferfish_imp2.png',
+                  38: 'project6/imposters/01_pufferfish_imp3.png',
+                  54: 'project6/imposters/01_pufferfish_imp4.png',
+                };
+                const src =
+                  impMap[idx] ?? 'project6/imposters/01_pufferfish_main.png';
+                return (
+                  <img
+                    key={idx}
+                    src={staticFile(src)}
+                    alt=""
+                    style={{ width: 118, height: 118, objectFit: 'contain' }}
+                  />
+                );
+              })}
+            </div>
+          </MiniPreviewChrome>
+        )}
+
+        {isP6 && cardIndex === 1 && (
+          <MiniPreviewChrome
+            serial="12"
+            palette="purple"
+            prefix="WHAT IS"
+            highlight="ZOOMED IN?"
+            progress={progress}
+            isProject6
+          >
+            <img
+              src={staticFile('project6/bonus/zoom_in/zoom_01_strawberry_clue.png')}
+              alt=""
+              style={{
+                position: 'absolute',
+                left: 140,
+                top: 185,
+                width: 650,
+                height: 625,
+                objectFit: 'contain',
+                filter: 'drop-shadow(0 18px 28px rgba(0,0,0,0.42))',
+              }}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                left: 1040,
+                top: 205,
+                width: 620,
+                height: 635,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                gap: 26,
+              }}
+            >
+              {['APPLE', 'STRAWBERRY', 'DONUT', 'BURGER'].map((lbl, idx) => (
+                <div
+                  key={lbl}
+                  style={{
+                    height: 124,
+                    borderRadius: 30,
+                    backgroundColor: '#FFFFFF',
+                    border: '6px solid #E4E9F2',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 28,
+                    padding: '0 32px',
+                    boxShadow: '0 12px 24px rgba(0,0,0,0.24)',
+                  }}
+                >
+                  <NumberCircleBadge num={idx + 1} size={72} state="default" />
+                  <span
+                    style={{
+                      fontFamily: PROJECT6_HEADER_FONT,
+                      fontSize: 48,
+                      color: '#0E1F5C',
+                    }}
+                  >
+                    {lbl}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </MiniPreviewChrome>
+        )}
+
+        {isP6 && cardIndex === 2 && (
+          <MiniPreviewChrome
+            serial="04"
+            palette="green"
+            prefix="SHUFFLE"
+            highlight="THE BOX"
+            progress={progress}
+            isProject6
+          >
+            <div
+              style={{
+                position: 'absolute',
+                left: 77,
+                top: 152,
+                width: 1766,
+                height: 760,
+                borderRadius: 34,
+                border: '12px solid #FFFFFF',
+                overflow: 'hidden',
+                boxShadow: '0 14px 32px rgba(0,0,0,0.34)',
+              }}
+            >
+              <img
+                src={staticFile('project6/bonus/shuffle/shuffle_bg.jpg')}
+                alt=""
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+              <img
+                src={staticFile('project6/bonus/shuffle/char_crown.png')}
+                alt=""
+                style={{
+                  position: 'absolute',
+                  left: '50%',
+                  top: 76 - Math.sin(local * 0.15) * 22,
+                  width: 240,
+                  transform: 'translateX(-50%)',
+                  filter: 'drop-shadow(0 0 8px #FFFFFF) drop-shadow(0 10px 18px rgba(0,0,0,0.35))',
+                }}
+              />
+              {[0, 1, 2].map((b) => (
+                <img
+                  key={b}
+                  src={staticFile('project6/bonus/shuffle/box_1.png')}
+                  alt=""
+                  style={{
+                    position: 'absolute',
+                    left: 250 + b * 485,
+                    bottom: 24,
+                    width: 310,
+                    height: 310,
+                    objectFit: 'contain',
+                    filter: 'drop-shadow(0 12px 18px rgba(0,0,0,0.35))',
+                  }}
+                />
+              ))}
+            </div>
+          </MiniPreviewChrome>
+        )}
+
+        {isP6 && cardIndex === 3 && (
+          <MiniPreviewChrome
+            serial="20"
+            palette="orange"
+            prefix="MEMORIZE"
+            highlight="THE BOARD!"
+            progress={progress}
+            isProject6
+          >
+            <div
+              style={{
+                position: 'absolute',
+                left: '50%',
+                top: 522,
+                width: 1560,
+                height: 748,
+                transform: 'translate(-50%, -50%)',
+                backgroundColor: '#FFFFFF',
+                border: '12px solid #BFC5D0',
+                borderRadius: 36,
+                padding: '22px 32px',
+                boxSizing: 'border-box',
+                display: 'grid',
+                gridTemplateColumns: 'repeat(4, 1fr)',
+                gridTemplateRows: 'repeat(3, 1fr)',
+                gap: 18,
+              }}
+            >
+              {[
+                'project6/emojis/01_clownfish.png',
+                'project6/emojis/02_blue_tang.png',
+                'project6/emojis/09_frog.png',
+                'project6/emojis/01_clownfish.png',
+                'project6/emojis/10_owl.png',
+                'project6/emojis/06_pig.png',
+                'project6/emojis/01_clownfish.png',
+                'project6/emojis/02_blue_tang.png',
+                'project6/emojis/10_owl.png',
+                'project6/emojis/01_clownfish.png',
+                'project6/emojis/09_frog.png',
+                'project6/emojis/06_pig.png',
+              ].map((src, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    borderRadius: 22,
+                    backgroundColor: '#F8FAFC',
+                    border: '4px solid #E2E8F0',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    overflow: 'hidden',
+                  }}
+                >
+                  <img
+                    src={staticFile(src)}
+                    alt=""
+                    style={{ width: 126, height: 126, objectFit: 'contain' }}
+                  />
+                </div>
+              ))}
+            </div>
+          </MiniPreviewChrome>
+        )}
+
+        {!isGtw && !isP6 && cardIndex === 0 && isSuperhero && (() => {
           const pQuiz = BONUS_QUIZZES_BY_ID[20] as PuzzlePiecesBonusItem;
           const sceneW = 900;
           const sceneH = 620;
@@ -917,7 +1208,7 @@ const Scene2GameplayMontage: React.FC<{
           );
         })()}
 
-        {!isGtw && cardIndex === 0 && !isFood && !isSuperhero && (() => {
+        {!isGtw && !isP6 && cardIndex === 0 && !isFood && !isSuperhero && (() => {
           const pQuiz = BONUS_QUIZZES_BY_ID[20] as PuzzlePiecesBonusItem;
           const sceneW = 900;
           const sceneH = 620;
@@ -1131,7 +1422,7 @@ const Scene2GameplayMontage: React.FC<{
           </MiniPreviewChrome>
         )}
 
-        {!isGtw && cardIndex === 1 && (
+        {!isGtw && !isP6 && cardIndex === 1 && (
           <MiniPreviewChrome
             serial={isSuperhero ? '12' : '16'}
             palette="orange"
@@ -1225,7 +1516,7 @@ const Scene2GameplayMontage: React.FC<{
           </MiniPreviewChrome>
         )}
 
-        {!isGtw && cardIndex === 2 && (
+        {!isGtw && !isP6 && cardIndex === 2 && (
           <MiniPreviewChrome
             serial={isSuperhero ? '48' : isFood ? '24' : '04'}
             palette="green"
@@ -1362,7 +1653,7 @@ const Scene2GameplayMontage: React.FC<{
           </MiniPreviewChrome>
         )}
 
-        {!isGtw && cardIndex === 3 && (
+        {!isGtw && !isP6 && cardIndex === 3 && (
           <MiniPreviewChrome
             serial={isSuperhero ? '01' : isFood ? '31' : '14'}
             palette="blue"
@@ -1450,6 +1741,7 @@ const Scene3RulesBoard: React.FC<{
 }> = ({ assets, totalQuestions, secondsPerQuiz, watermarkVariant = 'panda' }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const isP6 = watermarkVariant === 'project6';
 
   const row1Spring = spring({
     frame: Math.max(0, frame - 14),
@@ -1501,33 +1793,76 @@ const Scene3RulesBoard: React.FC<{
         variant={watermarkVariant}
       />
 
-      {/* Hypnotic Concentric Arcade Rings */}
+      {/* Backdrop Geometry: Rotating Neon Hexagons & Light Prisms for Project 6 vs. Classic Rings */}
       <AbsoluteFill
         style={{
           justifyContent: 'center',
           alignItems: 'center',
           pointerEvents: 'none',
-          opacity: 0.22,
+          opacity: isP6 ? 0.28 : 0.22,
         }}
       >
-        <svg
-          width="2200"
-          height="2200"
-          viewBox="-1100 -1100 2200 2200"
-          style={{ transform: `rotate(${frame * 0.25}deg)` }}
-        >
-          {Array.from({ length: 12 }).map((_, i) => (
-            <circle
-              key={i}
-              cx="0"
-              cy="0"
-              r={110 + i * 88}
-              fill="none"
-              stroke="#52008A"
-              strokeWidth="42"
-            />
-          ))}
-        </svg>
+        {isP6 ? (
+          <svg
+            width="2200"
+            height="2200"
+            viewBox="-1100 -1100 2200 2200"
+            style={{ transform: `rotate(${frame * 0.18}deg)` }}
+          >
+            {/* Diagonal Geometric Prism Beams */}
+            {Array.from({ length: 8 }).map((_, i) => (
+              <rect
+                key={`beam-${i}`}
+                x="-1100"
+                y={-28}
+                width="2200"
+                height="56"
+                fill="#4C1D95"
+                opacity="0.45"
+                transform={`rotate(${i * 22.5})`}
+              />
+            ))}
+            {/* Nested Hexagonal Arcade Frames (No Circles!) */}
+            {Array.from({ length: 7 }).map((_, i) => {
+              const rad = 180 + i * 135;
+              const pts = Array.from({ length: 6 })
+                .map((__, k) => {
+                  const ang = ((k * 60 + i * 15) * Math.PI) / 180;
+                  return `${Math.cos(ang) * rad},${Math.sin(ang) * rad}`;
+                })
+                .join(' ');
+              return (
+                <polygon
+                  key={`hex-${i}`}
+                  points={pts}
+                  fill="none"
+                  stroke={i % 2 === 0 ? '#38BDF8' : '#F472B6'}
+                  strokeWidth="16"
+                  strokeLinejoin="round"
+                />
+              );
+            })}
+          </svg>
+        ) : (
+          <svg
+            width="2200"
+            height="2200"
+            viewBox="-1100 -1100 2200 2200"
+            style={{ transform: `rotate(${frame * 0.25}deg)` }}
+          >
+            {Array.from({ length: 12 }).map((_, i) => (
+              <circle
+                key={i}
+                cx="0"
+                cy="0"
+                r={110 + i * 88}
+                fill="none"
+                stroke="#52008A"
+                strokeWidth="42"
+              />
+            ))}
+          </svg>
+        )}
       </AbsoluteFill>
 
       {/* Floating Geometric Confetti Shapes */}
@@ -1617,8 +1952,17 @@ const Scene3RulesBoard: React.FC<{
             }}
           />
           <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
-            {renderCartoonWord(String(totalQuestions), '#FFD426', 102, '#2B0752')}
-            {renderCartoonWord('QUESTIONS', '#FFFFFF', 92, '#2B0752')}
+            {isP6 ? (
+              <>
+                {renderProject6HeaderWord(String(totalQuestions), 'gold', 110)}
+                {renderProject6HeaderWord('QUIZZES', 'ice', 96)}
+              </>
+            ) : (
+              <>
+                {renderCartoonWord(String(totalQuestions), '#FFD426', 102, '#2B0752')}
+                {renderCartoonWord('QUESTIONS', '#FFFFFF', 92, '#2B0752')}
+              </>
+            )}
           </div>
           <img
             src={staticFile(
@@ -1663,8 +2007,17 @@ const Scene3RulesBoard: React.FC<{
           )}
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
-            {renderCartoonWord(String(secondsPerQuiz), '#FFD426', 102, '#2B0752')}
-            {renderCartoonWord('SECONDS', '#FFFFFF', 92, '#2B0752')}
+            {isP6 ? (
+              <>
+                {renderProject6HeaderWord(String(secondsPerQuiz), 'gold', 110)}
+                {renderProject6HeaderWord('SECONDS', 'ice', 96)}
+              </>
+            ) : (
+              <>
+                {renderCartoonWord(String(secondsPerQuiz), '#FFD426', 102, '#2B0752')}
+                {renderCartoonWord('SECONDS', '#FFFFFF', 92, '#2B0752')}
+              </>
+            )}
           </div>
 
           {hasClock ? (
@@ -1707,8 +2060,17 @@ const Scene3RulesBoard: React.FC<{
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-            {renderCartoonWord('1 CORRECT ANSWER =', '#FFFFFF', 68, '#2B0752')}
-            {renderCartoonWord('1 POINT', '#FFD426', 78, '#2B0752')}
+            {isP6 ? (
+              <>
+                {renderProject6HeaderWord('1 CORRECT ANSWER =', 'ice', 72)}
+                {renderProject6HeaderWord('1 POINT', 'gold', 84)}
+              </>
+            ) : (
+              <>
+                {renderCartoonWord('1 CORRECT ANSWER =', '#FFFFFF', 68, '#2B0752')}
+                {renderCartoonWord('1 POINT', '#FFD426', 78, '#2B0752')}
+              </>
+            )}
             <img
               src={staticFile('assets/golden_coin.png')}
               alt=""
@@ -2435,11 +2797,13 @@ const Scene4SavedSubscribeVideo: React.FC<{
 );
 
 export const GTW_INTRO_FRAMES = 1260; // 21.00s (sped-up intro/CTA + full 4-quiz preview montage)
+export const P6_INTRO_FRAMES = 1200; // 20.00s exact @ 60fps (within 20s target for Project 6)
 
 /* -------------------------------------------------------------------------- */
 /* Complete PandaPop Intro Composition                                        */
 /* - Standard: 29.0s (1,740 frames)                                           */
 /* - Guess the Word: 21.0s (1,260 frames) — faster hook into Quiz #1!         */
+/* - Project 6: 20.0s (1,200 frames) — strictly within 20 seconds!            */
 /* -------------------------------------------------------------------------- */
 
 export const PandaPopIntro: React.FC<PandaPopIntroProps> = ({
@@ -2453,6 +2817,75 @@ export const PandaPopIntro: React.FC<PandaPopIntroProps> = ({
   const frame = useCurrentFrame();
   const assets = useAvailableAssets();
   const isGtw = theme === 'guess_the_word';
+  const isP6 = theme === 'project6';
+
+  if (isP6) {
+    // 20.00s (1,200 frames): 4.40s intro clip (2.27x) + 6.27s montage + 4.67s rules + 4.67s subscribe (1.50x)
+    const wipe1 =
+      frame >= 624 && frame <= 656 ? (frame - 624) / (656 - 624) : 0;
+    const wipe2 =
+      frame >= 904 && frame <= 936 ? (frame - 904) / (936 - 904) : 0;
+
+    return (
+      <AbsoluteFill style={{ backgroundColor: '#0B132B' }}>
+        {enableStandaloneMusic && (
+          <PandaPopAudioMixer
+            introOnly
+            musicSeed={musicSeed}
+            episodeVoicePrefix={episodeVoicePrefix}
+          />
+        )}
+
+        <Sequence from={0} durationInFrames={264}>
+          <Scene1SavedIntroVideo
+            playbackRate={2.27}
+            fadeStart={250}
+            totalFrames={264}
+          />
+        </Sequence>
+
+        <Sequence from={264} durationInFrames={376}>
+          <Scene2GameplayMontage theme="project6" cardDuration={94} />
+        </Sequence>
+
+        <Sequence from={640} durationInFrames={280}>
+          <Scene3RulesBoard
+            assets={assets}
+            totalQuestions={totalQuestions}
+            secondsPerQuiz={secondsPerQuiz}
+            watermarkVariant="project6"
+          />
+        </Sequence>
+
+        <Sequence from={920} durationInFrames={280}>
+          <Scene4SavedSubscribeVideo playbackRate={1.5} totalFrames={280} />
+        </Sequence>
+
+        {episodeVoicePrefix !== null &&
+          [
+            { id: 'INTRO_01', from: 6 },
+            { id: 'INTRO_02', from: 268 },
+            { id: 'INTRO_03', from: 644 },
+            { id: 'INTRO_04', from: 926 },
+          ].map(({ id, from }) => {
+            const cue = getVoiceCue(`${episodeVoicePrefix}${id}`);
+            if (!cue) return null;
+            return (
+              <Sequence
+                key={id}
+                from={from}
+                durationInFrames={cue.durationFrames}
+              >
+                <Audio src={staticFile(cue.file)} volume={1} />
+              </Sequence>
+            );
+          })}
+
+        <WhiteLiquidWipe progress={wipe1} />
+        <WhiteLiquidWipe progress={wipe2} />
+      </AbsoluteFill>
+    );
+  }
 
   if (isGtw) {
     // 21.00s (1,260 frames): 5.5s intro clip (1.82x) + 5.0s montage + 5.0s rules + 5.5s subscribe (1.27x)

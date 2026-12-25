@@ -91,11 +91,27 @@ const GTW_BG_EMOJIS = [
   'gtw_ep1/clues/pizza.png',
 ];
 
+const PROJECT6_BG_EMOJIS = [
+  'project6/emojis/01_rocket.png',
+  'project6/emojis/02_crown.png',
+  'project6/emojis/03_diamond.png',
+  'project6/emojis/05_panda.png',
+  'project6/emojis/06_pizza_slice.png',
+  'project6/emojis/07_arcade_chomper.png',
+  'project6/emojis/10_cupcake.png',
+  'project6/emojis/12_lightning_bolt.png',
+  'project6/emojis/14_butterfly.png',
+  'project6/emojis/17_game_controller.png',
+  'project6/emojis/18_cool_star.png',
+  'project6/emojis/19_trophy.png',
+];
+
 /**
  * Pure HTML + Remotion <Img>/SVG horizontal slow-drifting staggered watermark layer:
  * - 'panda': PANDAPOP QUIZ + panda head icon (Episodes 1 & 2)
  * - 'superhero': PANDAPOP QUIZ + round superhero emblem icons (Project 3)
  * - 'guess_the_word': Fresh diagonal/staggered PANDA QUIZ + 5 colorful Flaticon emoji icons
+ * - 'project6': Subtle low-opacity drifting Project 5 emoji texture + PANDAPOP QUIZ
  */
 export const WatermarkTextureLayer: React.FC<WatermarkTextureLayerProps> = ({
   opacity = 0.05,
@@ -104,6 +120,95 @@ export const WatermarkTextureLayer: React.FC<WatermarkTextureLayerProps> = ({
   const frame = useCurrentFrame();
   const driftX = (frame * 0.48) % REPEAT_W;
   const pandaHeadUrl = staticFile('assets/watermark_panda_head.png');
+
+  if (variant === 'project6') {
+    const p6Cols = 14;
+    const p6Rows = 12;
+    const p6CellW = 216;
+    const p6CellH = 116;
+    const p6RepeatX = p6CellW * 3;
+    const p6RepeatY = p6CellH * 2;
+    const p6DriftX = (frame * 0.45) % p6RepeatX;
+    const p6DriftY = (frame * 0.22) % p6RepeatY;
+
+    return (
+      <AbsoluteFill style={{ overflow: 'hidden', pointerEvents: 'none' }}>
+        <div
+          style={{
+            position: 'absolute',
+            left: -240,
+            top: -130,
+            width: p6Cols * p6CellW,
+            height: p6Rows * p6CellH,
+            display: 'grid',
+            gridTemplateColumns: `repeat(${p6Cols}, ${p6CellW}px)`,
+            gridTemplateRows: `repeat(${p6Rows}, ${p6CellH}px)`,
+            opacity,
+            transform: `translate(${-p6DriftX}px, ${-p6DriftY}px) rotate(-12deg)`,
+            willChange: 'transform',
+          }}
+        >
+          {Array.from({ length: p6Rows * p6Cols }).map((_, idx) => {
+            const r = Math.floor(idx / p6Cols);
+            const c = idx % p6Cols;
+            const showBrand = (r + c) % 3 === 0;
+            const emojiSrc =
+              PROJECT6_BG_EMOJIS[(r * 5 + c * 3) % PROJECT6_BG_EMOJIS.length];
+            const tilt = ((r * 7 + c * 11) % 34) - 17;
+
+            return (
+              <div
+                key={idx}
+                style={{
+                  width: p6CellW,
+                  height: p6CellH,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                {showBrand ? (
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      lineHeight: 0.96,
+                      color: '#FFFFFF',
+                      fontFamily: "'Lilita One', 'Baloo 2', sans-serif",
+                      fontWeight: 400,
+                      textAlign: 'center',
+                      userSelect: 'none',
+                    }}
+                  >
+                    <span style={{ fontSize: 26, letterSpacing: 1.6 }}>
+                      PANDAPOP
+                    </span>
+                    <span style={{ fontSize: 19, letterSpacing: 3.2 }}>
+                      QUIZ
+                    </span>
+                  </div>
+                ) : (
+                  <Img
+                    src={staticFile(emojiSrc)}
+                    alt=""
+                    style={{
+                      width: 68,
+                      height: 68,
+                      objectFit: 'contain',
+                      transform: `rotate(${tilt}deg)`,
+                      filter: 'brightness(0) invert(1)',
+                      opacity: 0.92,
+                    }}
+                  />
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </AbsoluteFill>
+    );
+  }
 
   if (variant === 'guess_the_word') {
     const gtwCols = 14;
@@ -280,6 +385,8 @@ export const BrandBackground: React.FC<BrandBackgroundProps> = ({
     watermarkOpacity ??
     (watermarkVariant === 'superhero'
       ? 0.105
+      : watermarkVariant === 'project6'
+      ? 0.06
       : watermarkVariant === 'guess_the_word'
       ? 0.045
       : 0.05);

@@ -49,6 +49,8 @@ export interface BuildMusicScheduleOptions {
   musicSeed?: number;
   /** Optional list of BGM track IDs to strictly exclude (e.g., tracks already used in previous episodes) */
   excludeTrackIds?: string[];
+  /** Optional list of BGM track IDs to strictly restrict rotation to (e.g., Project 6's newly added tracks) */
+  includeOnlyTrackIds?: string[];
   /** Crossfade duration out of Intro track into first random BGM track (default 120f = 2.0s) */
   introCrossfadeFrames?: number;
   /** Crossfade duration between consecutive random BGM tracks (default 180f = 3.0s) */
@@ -140,6 +142,21 @@ export const EPISODE_1_2_3_USED_BGM_IDS: string[] = [
   ...EPISODE_3_USED_BGM_IDS,
 ];
 
+/** Project 6 uses ONLY the brand-new tracks added on Dec 25 (prioritizing unheard bgm_35..41 first, plus today's 4 refreshed tracks). */
+export const PROJECT6_NEW_BGM_IDS: string[] = [
+  'bgm_35',
+  'bgm_36',
+  'bgm_37',
+  'bgm_38',
+  'bgm_39',
+  'bgm_40',
+  'bgm_41',
+  'bgm_01',
+  'bgm_08',
+  'bgm_20',
+  'bgm_25',
+];
+
 export function buildMusicTimelineSchedule(
   options: BuildMusicScheduleOptions
 ): ScheduledMusicSegment[] {
@@ -150,6 +167,7 @@ export function buildMusicTimelineSchedule(
     introFramesOverride,
     musicSeed = 20261212,
     excludeTrackIds = [],
+    includeOnlyTrackIds,
     introCrossfadeFrames = 120, // 2.00s smooth crossfade across intro exit
     bgmCrossfadeFrames = 180, // 3.00s smooth crossfade between BGM tracks
   } = options;
@@ -215,13 +233,17 @@ export function buildMusicTimelineSchedule(
     incomingFadeMode = 'equal_power';
   }
 
-  // Strictly exclude intro track (and any caller-specified excluded tracks from prior episodes)
+  // Strictly exclude intro track (and apply includeOnlyTrackIds or excludeTrackIds)
   const excludedSet = new Set(excludeTrackIds);
+  const includedSet =
+    includeOnlyTrackIds && includeOnlyTrackIds.length > 0
+      ? new Set(includeOnlyTrackIds)
+      : null;
   const filteredPool = MUSIC_MANIFEST.bgmPool.filter(
     (t) =>
       t.id !== introTrack.id &&
-      !excludedSet.has(t.id) &&
-      !t.sourceFilename.toLowerCase().includes('pandapop first')
+      !t.sourceFilename.toLowerCase().includes('pandapop first') &&
+      (includedSet ? includedSet.has(t.id) : !excludedSet.has(t.id))
   );
   const cleanPool =
     filteredPool.length > 0
@@ -238,16 +260,22 @@ export function buildMusicTimelineSchedule(
 
   const rng = createSeededRng(musicSeed);
 
-  // Track #1 right after the intro is drawn uniformly at random across ALL suitable Music/ tracks.
-  // For full-length episodes (~21 min), prefer drawing the remaining tracks from the >=160s subset
-  // first (in random order) so 6 unique tracks cleanly cover the entire episode without awkward gaps.
-  const allShuffled = seededShuffle(cleanPool, rng);
+  // If includeOnlyTrackIds starts with brand-new tracks (e.g. bgm_35..41), play them shuffled FIRST
+  // before any fallback/overflow tracks from that allow-list.
+  const brandNewIds = new Set(['bgm_35', 'bgm_36', 'bgm_37', 'bgm_38', 'bgm_39', 'bgm_40', 'bgm_41']);
+  const primaryNew = includedSet ? cleanPool.filter((t) => brandNewIds.has(t.id)) : [];
+  const secondaryNew = includedSet ? cleanPool.filter((t) => !brandNewIds.has(t.id)) : [];
+
+  const allShuffled =
+    primaryNew.length > 0
+      ? [...seededShuffle(primaryNew, rng), ...seededShuffle(secondaryNew, rng)]
+      : seededShuffle(cleanPool, rng);
   const firstRandomTrack = allShuffled[0];
   const restPool = allShuffled.slice(1);
 
   const remainingFramesNeeded = totalFrames - nextStartFrame;
   let orderedRotation: StagedMusicTrack[];
-  if (remainingFramesNeeded > 45000) {
+  if (!includedSet && remainingFramesNeeded > 45000) {
     // Full 60-quiz episode (~20-21 min): keep Track #1 100% uniformly random across Music/,
     // then prioritize shuffled full-length tracks so 6 unique tracks cleanly cover the episode.
     const tierLong = restPool.filter((t) => t.durationSec >= 185);

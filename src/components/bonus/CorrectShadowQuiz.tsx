@@ -2,7 +2,7 @@ import React from 'react';
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { CorrectShadowBonusItem, getQuizTiming } from '../../types';
 import { QuizChrome } from '../QuizChrome';
-import { NumberCircleBadge, StickerImg } from './bonusShared';
+import { BonusCelebrationOverlay, NumberCircleBadge, StickerImg } from './bonusShared';
 
 interface CorrectShadowQuizProps {
   quiz: CorrectShadowBonusItem;
@@ -54,14 +54,14 @@ export const CorrectShadowQuiz: React.FC<CorrectShadowQuizProps> = ({ quiz }) =>
       voiceCuePrefix={quiz.voiceCuePrefix}
       chromeVariant={quiz.chromeVariant}
     >
-      {/* Left Side: Giant Black Silhouette with White Sticker Outline */}
+      {/* Left Side: Giant Black Silhouette with Thin White Sticker Outline */}
       <div
         style={{
           position: 'absolute',
-          left: 88,
-          top: 175,
-          width: 590,
-          height: 700,
+          left: 68,
+          top: 162,
+          width: 600,
+          height: 730,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -72,8 +72,8 @@ export const CorrectShadowQuiz: React.FC<CorrectShadowQuizProps> = ({ quiz }) =>
         <div
           style={{
             position: 'absolute',
-            width: 470,
-            height: 470,
+            width: 500,
+            height: 500,
             borderRadius: '50%',
             background:
               'radial-gradient(circle, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0) 72%)',
@@ -82,21 +82,21 @@ export const CorrectShadowQuiz: React.FC<CorrectShadowQuizProps> = ({ quiz }) =>
         />
         <StickerImg
           src={shadowSrc}
-          size={470}
+          size={500}
           silhouette={true}
-          outlinePx={9}
+          outlinePx={3}
           rotationDeg={quiz.shadowRotationDeg ?? correctOpt.rotationDeg ?? 0}
         />
       </div>
 
-      {/* Right Side: 3x3 Grid of 9 Numbered Options (No white card box; white sticker border + larger icon) */}
+      {/* Right Side: 3x3 Grid of 9 Numbered Options (Safe header/footer clearance, larger icon inside box) */}
       <div
         style={{
           position: 'absolute',
           left: 690,
-          top: 158,
+          top: 160,
           width: 1150,
-          height: 750,
+          height: 745,
           display: 'grid',
           gridTemplateColumns: 'repeat(3, 1fr)',
           gridTemplateRows: 'repeat(3, 1fr)',
@@ -139,14 +139,14 @@ export const CorrectShadowQuiz: React.FC<CorrectShadowQuizProps> = ({ quiz }) =>
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: 10,
-                padding: '8px 16px',
+                padding: '6px 14px',
                 borderRadius: 28,
                 backgroundColor:
                   isRevealed && isMatch ? '#E8FFE8' : '#FFFFFF',
                 border:
                   isRevealed && isMatch
-                    ? '6px solid #4DFF4D'
-                    : '5px solid #E4E9F2',
+                    ? '5px solid #4DFF4D'
+                    : '3px solid #E4E9F2',
                 boxShadow:
                   isRevealed && isMatch
                     ? '0 0 32px rgba(77, 255, 77, 0.85), 0 10px 24px rgba(0,0,0,0.28)'
@@ -158,13 +158,13 @@ export const CorrectShadowQuiz: React.FC<CorrectShadowQuizProps> = ({ quiz }) =>
             >
               <NumberCircleBadge
                 num={opt.id}
-                size={74}
+                size={66}
                 state={isRevealed ? (isMatch ? 'correct' : 'dim') : 'default'}
               />
               <div
                 style={{
-                  width: 210,
-                  height: 210,
+                  width: 214,
+                  height: 204,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -173,8 +173,8 @@ export const CorrectShadowQuiz: React.FC<CorrectShadowQuizProps> = ({ quiz }) =>
               >
                 <StickerImg
                   src={itemSrc}
-                  size={140}
-                  outlinePx={5}
+                  size={168}
+                  outlinePx={2}
                   rotationDeg={opt.rotationDeg ?? 0}
                 />
               </div>
@@ -182,6 +182,10 @@ export const CorrectShadowQuiz: React.FC<CorrectShadowQuizProps> = ({ quiz }) =>
           );
         })}
       </div>
+
+      {isRevealed && (
+        <BonusCelebrationOverlay startFrame={timing.revealStartFrame} />
+      )}
     </QuizChrome>
   );
 };

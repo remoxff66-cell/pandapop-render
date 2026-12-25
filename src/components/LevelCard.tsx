@@ -12,6 +12,7 @@ import {
 } from 'remotion';
 import { DifficultyLevel, TIMINGS, WatermarkVariant } from '../types';
 import { WatermarkTextureLayer } from './BrandBackground';
+import { PROJECT6_HEADER_FONT, renderProject6HeaderWord } from './QuizChrome';
 
 interface LevelCardProps {
   level: DifficultyLevel;
@@ -150,6 +151,66 @@ const GTW_LEVEL_THEMES: Record<
   },
 };
 
+const P6_LEVEL_THEMES: Record<
+  DifficultyLevel,
+  {
+    levelTag: string;
+    label: string;
+    subTag: string;
+    bgGrad: string;
+    cardGrad: string;
+    neon: string;
+    glow: string;
+    starCount: number;
+    fontSize: number;
+  }
+> = {
+  easy: {
+    levelTag: 'STAGE 01 • WARM UP',
+    label: 'EASY',
+    subTag: 'SPOT THE IMPOSTERS!',
+    bgGrad: 'radial-gradient(circle at 50% 45%, #059669 0%, #065F46 52%, #022C22 100%)',
+    cardGrad: 'linear-gradient(180deg, #064E3B 0%, #032219 100%)',
+    neon: '#4DFF4D',
+    glow: 'rgba(77, 255, 77, 0.85)',
+    starCount: 1,
+    fontSize: 162,
+  },
+  medium: {
+    levelTag: 'STAGE 02 • LEVEL UP',
+    label: 'MEDIUM',
+    subTag: 'EYES ON THE GRID!',
+    bgGrad: 'radial-gradient(circle at 50% 45%, #F59E0B 0%, #B45309 52%, #451A03 100%)',
+    cardGrad: 'linear-gradient(180deg, #78350F 0%, #3B1604 100%)',
+    neon: '#FFB81C',
+    glow: 'rgba(255, 184, 28, 0.88)',
+    starCount: 2,
+    fontSize: 146,
+  },
+  hard: {
+    levelTag: 'STAGE 03 • DANGER ZONE',
+    label: 'HARD',
+    subTag: 'SHARP DETECTIVES ONLY!',
+    bgGrad: 'radial-gradient(circle at 50% 45%, #E11D48 0%, #9F1239 52%, #3B0718 100%)',
+    cardGrad: 'linear-gradient(180deg, #6B0B24 0%, #2B0410 100%)',
+    neon: '#FF3B5C',
+    glow: 'rgba(255, 59, 92, 0.88)',
+    starCount: 3,
+    fontSize: 158,
+  },
+  impossible: {
+    levelTag: 'FINAL STAGE • ULTRA MODE',
+    label: 'IMPOSSIBLE',
+    subTag: 'CAN YOU BEAT ALL 60?',
+    bgGrad: 'radial-gradient(circle at 50% 45%, #A21CAF 0%, #581C87 52%, #17082E 100%)',
+    cardGrad: 'linear-gradient(180deg, #3B0764 0%, #140529 100%)',
+    neon: '#E879F9',
+    glow: 'rgba(232, 121, 249, 0.92)',
+    starCount: 4,
+    fontSize: 118,
+  },
+};
+
 export const LevelCard: React.FC<LevelCardProps> = ({
   level,
   watermarkVariant = 'panda',
@@ -157,6 +218,283 @@ export const LevelCard: React.FC<LevelCardProps> = ({
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const total = TIMINGS.levelTransitionFrames;
+
+  if (watermarkVariant === 'project6') {
+    const p6 = P6_LEVEL_THEMES[level];
+    const letters = p6.label.split('');
+    const cardPop = spring({
+      frame,
+      fps,
+      config: { damping: 12, stiffness: 185, mass: 0.85 },
+    });
+    const cardScale = interpolate(cardPop, [0, 1], [0.55, 1]);
+    const exitFade = interpolate(frame, [total - 10, total], [1, 0.85], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    const radarAngle = frame * 3.8;
+    const sweepX = interpolate(frame, [20, 95], [-55, 155], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.inOut(Easing.cubic),
+    });
+    const shakeX =
+      level === 'impossible' && frame > 12 && frame < 44
+        ? Math.sin(frame * 1.9) * 5
+        : 0;
+    const wipeR = interpolate(frame, [0, 15], [0, 120], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.out(Easing.cubic),
+    });
+
+    return (
+      <AbsoluteFill
+        style={{
+          background: p6.bgGrad,
+          clipPath: frame < 15 ? `circle(${wipeR}% at 50% 50%)` : undefined,
+          opacity: exitFade,
+          overflow: 'hidden',
+        }}
+      >
+        <Sequence from={0} durationInFrames={78}>
+          <Audio src={staticFile('sfx/level_swoosh.wav')} volume={0.28} />
+        </Sequence>
+        <Sequence from={6} durationInFrames={65}>
+          <Audio src={staticFile('sfx/level_up.wav')} volume={0.34} />
+        </Sequence>
+
+        {/* Low-opacity Project 6 Emoji Texture */}
+        <WatermarkTextureLayer opacity={0.085} variant="project6" />
+
+        {/* Rotating Radar Scanner + Dual Concentric Tech Rings */}
+        <AbsoluteFill
+          style={{
+            justifyContent: 'center',
+            alignItems: 'center',
+            pointerEvents: 'none',
+          }}
+        >
+          <svg
+            width="1600"
+            height="1600"
+            viewBox="-800 -800 1600 1600"
+            style={{ transform: `rotate(${radarAngle}deg)`, opacity: 0.24 }}
+          >
+            <defs>
+              <linearGradient id={`p6-radar-${level}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor={p6.neon} stopOpacity="0.65" />
+                <stop offset="100%" stopColor={p6.neon} stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M 0 0 L 760 -220 A 790 790 0 0 1 760 220 Z"
+              fill={`url(#p6-radar-${level})`}
+            />
+            <circle
+              cx="0"
+              cy="0"
+              r="460"
+              fill="none"
+              stroke={p6.neon}
+              strokeWidth="5"
+              strokeDasharray="24 18"
+            />
+            <circle
+              cx="0"
+              cy="0"
+              r="650"
+              fill="none"
+              stroke="#FFFFFF"
+              strokeWidth="3"
+              strokeDasharray="12 24"
+              opacity="0.55"
+            />
+          </svg>
+        </AbsoluteFill>
+
+        {/* Floating Mode-Colored Hex/Diamond Sparkles */}
+        {SPARKLES.map((sp, i) => {
+          const yPos = ((sp.y - frame * sp.speed * 1.4) % 1080 + 1080) % 1080;
+          const pulse = 0.4 + 0.6 * Math.sin(frame * 0.18 + sp.phase);
+          return (
+            <div
+              key={i}
+              style={{
+                position: 'absolute',
+                left: sp.x,
+                top: yPos,
+                width: sp.size + 4,
+                height: sp.size + 4,
+                borderRadius: 4,
+                transform: `rotate(${45 + frame * 1.6}deg)`,
+                backgroundColor: '#FFFFFF',
+                border: `3px solid ${p6.neon}`,
+                boxShadow: `0 0 16px ${p6.glow}`,
+                opacity: pulse * 0.78,
+                pointerEvents: 'none',
+              }}
+            />
+          );
+        })}
+
+        {/* Center Chamfered Arcade Scanner Card */}
+        <AbsoluteFill
+          style={{
+            justifyContent: 'center',
+            alignItems: 'center',
+            transform: `translateX(${shakeX}px) scale(${cardScale})`,
+          }}
+        >
+          <div
+            style={{
+              position: 'relative',
+              width: 1360,
+              padding: '44px 58px 48px',
+              borderRadius: 44,
+              background: p6.cardGrad,
+              border: `9px solid ${p6.neon}`,
+              boxShadow: `0 0 46px ${p6.glow}, inset 0 0 36px ${p6.neon}44, 0 26px 56px rgba(0,0,0,0.62)`,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 16,
+              overflow: 'hidden',
+            }}
+          >
+            {/* Glossy light sweep across board */}
+            <div
+              style={{
+                position: 'absolute',
+                top: -80,
+                bottom: -80,
+                left: `${sweepX}%`,
+                width: 240,
+                background:
+                  'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.20) 50%, rgba(255,255,255,0) 100%)',
+                transform: 'skewX(-24deg)',
+                pointerEvents: 'none',
+              }}
+            />
+
+            {/* Top Row: Stage Pill + 4 Mode-Colored Stars */}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 24,
+                zIndex: 2,
+              }}
+            >
+              <div
+                style={{
+                  backgroundColor: p6.neon,
+                  color: '#090D26',
+                  borderRadius: 999,
+                  padding: '8px 34px',
+                  border: '4px solid #FFFFFF',
+                  fontFamily: PROJECT6_HEADER_FONT,
+                  fontSize: 32,
+                  letterSpacing: 2.2,
+                  boxShadow: `0 0 18px ${p6.glow}`,
+                }}
+              >
+                {p6.levelTag}
+              </div>
+
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 10,
+                  backgroundColor: 'rgba(6, 10, 32, 0.78)',
+                  border: '3px solid rgba(255,255,255,0.38)',
+                  borderRadius: 999,
+                  padding: '8px 22px',
+                }}
+              >
+                {[0, 1, 2, 3].map((idx) => {
+                  const active = idx < p6.starCount;
+                  const sPop = active
+                    ? spring({
+                        frame: Math.max(0, frame - (8 + idx * 5)),
+                        fps,
+                        config: { damping: 9, stiffness: 220 },
+                      })
+                    : 1;
+                  return (
+                    <svg
+                      key={idx}
+                      width="36"
+                      height="36"
+                      viewBox="0 0 40 40"
+                      style={{
+                        transform: `scale(${sPop})`,
+                        filter: active ? `drop-shadow(0 0 8px ${p6.glow})` : undefined,
+                      }}
+                    >
+                      <polygon
+                        points="20,3 25,14 37,15.5 28,24 30.5,36 20,30 9.5,36 12,24 3,15.5 15,14"
+                        fill={active ? p6.neon : 'rgba(255,255,255,0.14)'}
+                        stroke={active ? '#FFFFFF' : 'rgba(255,255,255,0.34)'}
+                        strokeWidth="2.4"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Staggered Bouncing Project 6 Textured Title */}
+            <div
+              style={{
+                display: 'flex',
+                gap: level === 'impossible' ? 6 : 12,
+                padding: '6px 0',
+                zIndex: 2,
+              }}
+            >
+              {letters.map((char, idx) => {
+                const delay = 10 + idx * (level === 'impossible' ? 2.5 : 3.5);
+                const sp = spring({
+                  frame: Math.max(0, frame - delay),
+                  fps,
+                  config: { damping: 10, stiffness: 215 },
+                });
+                const charY = interpolate(sp, [0, 1], [-140, 0]);
+                return (
+                  <span
+                    key={idx}
+                    style={{
+                      display: 'inline-block',
+                      transform: `translateY(${charY}px) scale(${sp})`,
+                    }}
+                  >
+                    {renderProject6HeaderWord(char, 'gold', p6.fontSize)}
+                  </span>
+                );
+              })}
+            </div>
+
+            {/* Bottom Sub-Tag */}
+            <div
+              style={{
+                fontFamily: PROJECT6_HEADER_FONT,
+                fontSize: 38,
+                color: '#FFFFFF',
+                letterSpacing: 3,
+                textShadow: '0 4px 10px rgba(0,0,0,0.55)',
+                zIndex: 2,
+              }}
+            >
+              {p6.subTag}
+            </div>
+          </div>
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  }
 
   if (watermarkVariant === 'guess_the_word') {
     const gtw = GTW_LEVEL_THEMES[level];

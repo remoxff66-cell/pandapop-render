@@ -20,6 +20,8 @@ export interface PandaPopAudioMixerProps {
   musicSeed?: number;
   /** Optional track IDs to exclude from BGM rotation (e.g., Episode 1 used tracks) */
   excludeTrackIds?: string[];
+  /** Optional allow-list restricting BGM rotation strictly to specific track IDs */
+  includeOnlyTrackIds?: string[];
   /** Optional episode-level voice cue prefix (defaults to '' for Episode 1; 'EP2_' for Episode 2) */
   episodeVoicePrefix?: string | null;
   /** Master non-destructive BGM bus multiplier (default 1.0) */
@@ -45,6 +47,7 @@ export const PandaPopAudioMixer: React.FC<PandaPopAudioMixerProps> = ({
   introFramesOverride,
   musicSeed = 20261212,
   excludeTrackIds,
+  includeOnlyTrackIds,
   episodeVoicePrefix,
   masterMusicGain = 1.0,
 }) => {
@@ -59,8 +62,9 @@ export const PandaPopAudioMixer: React.FC<PandaPopAudioMixerProps> = ({
         introFramesOverride,
         musicSeed,
         excludeTrackIds,
+        includeOnlyTrackIds,
       }),
-    [durationInFrames, includeIntro, introOnly, introFramesOverride, musicSeed, excludeTrackIds]
+    [durationInFrames, includeIntro, introOnly, introFramesOverride, musicSeed, excludeTrackIds, includeOnlyTrackIds]
   );
 
   const duckEnvelope = useMemo(

@@ -7,8 +7,13 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { getQuizTiming, MysteryBoxBonusItem } from '../../types';
-import { GUESS_WORD_FONT, QuizChrome } from '../QuizChrome';
-import { NumberCircleBadge, StickerImg } from './bonusShared';
+import { GUESS_WORD_FONT, PROJECT6_HEADER_FONT, QuizChrome } from '../QuizChrome';
+import {
+  BonusCelebrationOverlay,
+  NumberCircleBadge,
+  RoundCancelTrapIcon,
+  StickerImg,
+} from './bonusShared';
 
 interface MysteryBoxQuizProps {
   quiz: MysteryBoxBonusItem;
@@ -29,11 +34,16 @@ export const MysteryBoxQuiz: React.FC<MysteryBoxQuizProps> = ({ quiz }) => {
       })
     : 0;
 
+  const isProject6 =
+    quiz.chromeVariant === 'project6' || quiz.voiceCuePrefix === 'EP6_Q';
   const isGtw = (quiz.chromeVariant ?? 'guess_the_word') === 'guess_the_word';
-  const mysteryStageBg = isGtw ? (
+  const resolvedBg =
+    quiz.backgroundImageSrc ??
+    (isGtw || isProject6 ? 'gtw_ep1/bonus/project4_bg.png' : undefined);
+  const mysteryStageBg = resolvedBg ? (
     <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
       <img
-        src={staticFile('gtw_ep1/bonus/project4_bg.png')}
+        src={staticFile(resolvedBg)}
         alt=""
         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
       />
@@ -69,7 +79,7 @@ export const MysteryBoxQuiz: React.FC<MysteryBoxQuizProps> = ({ quiz }) => {
         style={{
           position: 'absolute',
           left: '50%',
-          top: 562,
+          top: isProject6 ? 590 : 562,
           transform: 'translate(-50%, -50%)',
           display: 'flex',
           alignItems: 'center',
@@ -126,11 +136,15 @@ export const MysteryBoxQuiz: React.FC<MysteryBoxQuizProps> = ({ quiz }) => {
                     opacity: boxOpacity,
                   }}
                 >
-                  <StickerImg src={quiz.boxImageSrc} size={420} outlinePx={6} />
+                  <StickerImg
+                    src={quiz.boxImageSrc}
+                    size={420}
+                    outlinePx={isProject6 ? 0 : 6}
+                  />
                 </div>
               )}
 
-              {/* Revealed Prize (Coin) or Trap (Bomb) */}
+              {/* Revealed Prize (Coin) or Trap (Round Cancel Icon) Inside Square Box Container */}
               {isRevealed && (
                 <div
                   style={{
@@ -158,17 +172,25 @@ export const MysteryBoxQuiz: React.FC<MysteryBoxQuizProps> = ({ quiz }) => {
                       justifyContent: 'center',
                     }}
                   >
-                    <StickerImg src={box.imageSrc} size={270} outlinePx={6} />
+                    {isProject6 && box.isTrap ? (
+                      <RoundCancelTrapIcon size={250} />
+                    ) : (
+                      <StickerImg
+                        src={box.imageSrc}
+                        size={isProject6 ? 280 : 270}
+                        outlinePx={isProject6 ? 2 : 6}
+                      />
+                    )}
                   </div>
                   <div
                     style={{
                       backgroundColor: box.isTrap ? '#DC2626' : '#16A34A',
                       border: '4px solid #FFFFFF',
                       borderRadius: 999,
-                      padding: '4px 26px',
-                      fontFamily: GUESS_WORD_FONT,
-                      fontSize: 34,
-                      letterSpacing: 1.8,
+                      padding: '6px 32px',
+                      fontFamily: isProject6 ? PROJECT6_HEADER_FONT : GUESS_WORD_FONT,
+                      fontSize: 36,
+                      letterSpacing: 1.5,
                       color: '#FFFFFF',
                       boxShadow: '0 8px 16px rgba(0,0,0,0.35)',
                     }}
@@ -199,6 +221,10 @@ export const MysteryBoxQuiz: React.FC<MysteryBoxQuizProps> = ({ quiz }) => {
           );
         })}
       </div>
+
+      {isRevealed && (
+        <BonusCelebrationOverlay startFrame={timing.revealStartFrame} />
+      )}
     </QuizChrome>
   );
 };

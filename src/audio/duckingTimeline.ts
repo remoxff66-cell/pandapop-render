@@ -17,13 +17,15 @@ import {
  * - VOICE_DUCK_VOLUME(0.068 -> -38.8 dBFS RMS): -10.2 to -12.3 dB duck so speech sits +16..19 dB dominant
  */
 export const AUDIO_MIX_LEVELS = {
-  introBedVolume: 0.24,
-  mainBedVolume: 0.125,
-  urgentTickBedVolume: 0.095,
-  sfxDuckVolume: 0.072,
-  voiceDuckVolume: 0.058,
+  introBedVolume: 0.38,
+  introSfxDuckVolume: 0.18,
+  introVoiceDuckVolume: 0.135,
+  mainBedVolume: 0.115,
+  urgentTickBedVolume: 0.078,
+  sfxDuckVolume: 0.055,
+  voiceDuckVolume: 0.038,
   lookAheadFrames: 10, // 0.17s pre-duck before voice/SFX transient
-  tailHoldFrames: 6, // 0.10s hold after event finishes before release begins
+  tailHoldFrames: 8, // 0.13s hold after event finishes before release begins
   bridgeGapFrames: 28, // 0.47s anti-pumping bridge across closely spaced events
   attackFrames: 10, // 0.17s smooth cosine duck down
   releaseFrames: 26, // 0.43s smooth cosine restore back to normal bed
@@ -78,9 +80,17 @@ export function collectIntroDuckingIntervals(
   offsetFrame = 0,
   episodeVoicePrefix: string | null = ''
 ): void {
-  // 1. Intro Cloned Voiceovers (GTW 21s offsets vs Standard 29s offsets)
+  // 1. Intro Cloned Voiceovers (Project 6 20s vs GTW 21s vs Standard 29s)
   const isGtwIntro = episodeVoicePrefix === 'GTW1_';
-  const introVoiceCues: Array<{ id: string; from: number }> = isGtwIntro
+  const isP6Intro = episodeVoicePrefix === 'EP6_';
+  const introVoiceCues: Array<{ id: string; from: number }> = isP6Intro
+    ? [
+        { id: 'INTRO_01', from: 6 },
+        { id: 'INTRO_02', from: 268 },
+        { id: 'INTRO_03', from: 644 },
+        { id: 'INTRO_04', from: 926 },
+      ]
+    : isGtwIntro
     ? [
         { id: 'INTRO_01', from: 16 },
         { id: 'INTRO_02', from: 336 },
@@ -103,7 +113,7 @@ export function collectIntroDuckingIntervals(
           totalFrames,
           offsetFrame + from,
           cue.durationFrames,
-          AUDIO_MIX_LEVELS.voiceDuckVolume,
+          AUDIO_MIX_LEVELS.introVoiceDuckVolume,
           'voice',
           fullId
         );
@@ -111,82 +121,86 @@ export function collectIntroDuckingIntervals(
     }
   }
 
-  // 2. Scene 2 (600..930f): 4-Card Gameplay Montage Whoosh Pop-ups
-  for (const localF of [0, 82, 164, 246]) {
+  // 2. Scene 2: 4-Card Gameplay Montage Whoosh Pop-ups
+  const s2Start = isP6Intro ? 264 : isGtwIntro ? 330 : 600;
+  const s2Step = isP6Intro ? 94 : isGtwIntro ? 75 : 82;
+  for (const idx of [0, 1, 2, 3]) {
     pushInterval(
       list,
       totalFrames,
-      offsetFrame + 600 + localF,
+      offsetFrame + s2Start + idx * s2Step,
       26,
-      AUDIO_MIX_LEVELS.sfxDuckVolume,
+      AUDIO_MIX_LEVELS.introSfxDuckVolume,
       'sfx',
       'intro_montage_whoosh'
     );
   }
 
-  // 3. Scene 3 (930..1320f): Rules Board 3-Row Pop-ups
+  // 3. Scene 3: Rules Board 3-Row Pop-ups
+  const s3Start = isP6Intro ? 640 : isGtwIntro ? 630 : 930;
   pushInterval(
     list,
     totalFrames,
-    offsetFrame + 930 + 14,
+    offsetFrame + s3Start + 14,
     46,
-    AUDIO_MIX_LEVELS.sfxDuckVolume,
+    AUDIO_MIX_LEVELS.introSfxDuckVolume,
     'sfx',
     'rules_row1_pop'
   );
   pushInterval(
     list,
     totalFrames,
-    offsetFrame + 930 + 72,
+    offsetFrame + s3Start + 72,
     38,
-    AUDIO_MIX_LEVELS.sfxDuckVolume,
+    AUDIO_MIX_LEVELS.introSfxDuckVolume,
     'sfx',
     'rules_row2_pop'
   );
   pushInterval(
     list,
     totalFrames,
-    offsetFrame + 930 + 130,
+    offsetFrame + s3Start + 130,
     68,
-    AUDIO_MIX_LEVELS.sfxDuckVolume,
+    AUDIO_MIX_LEVELS.introSfxDuckVolume,
     'sfx',
     'rules_row3_pop'
   );
 
-  // 4. Scene 4 (1320..1740f): Space UFO Subscribe Button, Click, Golden Bell & Blast-Off SFX
+  // 4. Scene 4: Space UFO Subscribe Button, Click, Golden Bell & Blast-Off SFX
+  const s4Start = isP6Intro ? 920 : isGtwIntro ? 930 : 1320;
   pushInterval(
     list,
     totalFrames,
-    offsetFrame + 1320 + 4,
+    offsetFrame + s4Start + 4,
     58,
-    AUDIO_MIX_LEVELS.sfxDuckVolume,
+    AUDIO_MIX_LEVELS.introSfxDuckVolume,
     'sfx',
     'ufo_rocket_in'
   );
   pushInterval(
     list,
     totalFrames,
-    offsetFrame + 1320 + 148,
+    offsetFrame + s4Start + 148,
     24,
-    AUDIO_MIX_LEVELS.sfxDuckVolume,
+    AUDIO_MIX_LEVELS.introSfxDuckVolume,
     'sfx',
     'subscribe_mouse_click'
   );
   pushInterval(
     list,
     totalFrames,
-    offsetFrame + 1320 + 238,
+    offsetFrame + s4Start + 238,
     92,
-    AUDIO_MIX_LEVELS.sfxDuckVolume,
+    AUDIO_MIX_LEVELS.introSfxDuckVolume,
     'sfx',
     'subscribe_golden_bell'
   );
   pushInterval(
     list,
     totalFrames,
-    offsetFrame + 1320 + 330,
+    offsetFrame + s4Start + 330,
     66,
-    AUDIO_MIX_LEVELS.sfxDuckVolume,
+    AUDIO_MIX_LEVELS.introSfxDuckVolume,
     'sfx',
     'ufo_rocket_out'
   );
@@ -233,11 +247,13 @@ export function collectOutroDuckingIntervals(
   const outroCueId =
     episodeVoicePrefix === null ? '' : `${episodeVoicePrefix}OUTRO_01`;
   const outroVoice = outroCueId ? getVoiceCue(outroCueId) : undefined;
+  const outroVoiceOffset =
+    episodeVoicePrefix === 'EP6_' || episodeVoicePrefix === 'GTW1_' ? 14 : 24;
   if (outroVoice) {
     pushInterval(
       list,
       totalFrames,
-      offsetFrame + 24,
+      offsetFrame + outroVoiceOffset,
       outroVoice.durationFrames,
       AUDIO_MIX_LEVELS.voiceDuckVolume,
       'voice',

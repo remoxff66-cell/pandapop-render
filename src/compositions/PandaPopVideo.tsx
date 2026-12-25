@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, Sequence, staticFile } from 'remotion';
 import { PandaPopAudioMixer } from '../audio/AudioMixer';
 import { BonusQuizScene } from '../components/bonus/BonusQuizScene';
 import { GuessTheWordQuiz } from '../components/GuessTheWordQuiz';
-import { GTW_INTRO_FRAMES, PandaPopIntro } from '../components/IntroVideo';
+import { GTW_INTRO_FRAMES, P6_INTRO_FRAMES, PandaPopIntro } from '../components/IntroVideo';
 import { LevelCard } from '../components/LevelCard';
 import { GTW_OUTRO_FRAMES, PandaPopOutro } from '../components/OutroVideo';
 import { QuizScene } from '../components/QuizScene';
@@ -28,12 +28,13 @@ export type PandaPopVideoProps = {
   enableBackgroundMusic?: boolean;
   musicSeed?: number;
   excludeTrackIds?: string[];
+  includeOnlyTrackIds?: string[];
   introTheme?: EpisodeTheme;
   introSecondsPerQuiz?: number;
   episodeVoicePrefix?: string | null;
   introFramesOverride?: number;
   outroFramesOverride?: number;
-  outroVariant?: 'standard' | 'gtw_endscreen';
+  outroVariant?: 'standard' | 'gtw_endscreen' | 'project6_endscreen';
 };
 
 export function calculateEpisodeFrames(
@@ -72,6 +73,7 @@ export const PandaPopVideo: React.FC<PandaPopVideoProps> = ({
   enableBackgroundMusic = true,
   musicSeed = 20261212,
   excludeTrackIds,
+  includeOnlyTrackIds,
   introTheme = 'animals',
   introSecondsPerQuiz = 10,
   episodeVoicePrefix = '',
@@ -81,10 +83,16 @@ export const PandaPopVideo: React.FC<PandaPopVideoProps> = ({
 }) => {
   const effectiveIntroFrames =
     introFramesOverride ??
-    (introTheme === 'guess_the_word' ? GTW_INTRO_FRAMES : TIMINGS.introFrames);
+    (introTheme === 'project6'
+      ? P6_INTRO_FRAMES
+      : introTheme === 'guess_the_word'
+      ? GTW_INTRO_FRAMES
+      : TIMINGS.introFrames);
   const effectiveOutroFrames =
     outroFramesOverride ??
-    (outroVariant === 'gtw_endscreen' ? GTW_OUTRO_FRAMES : TIMINGS.outroFrames);
+    (outroVariant === 'gtw_endscreen' || outroVariant === 'project6_endscreen'
+      ? GTW_OUTRO_FRAMES
+      : TIMINGS.outroFrames);
 
   let cursor = 0;
   const introFrom = cursor;
@@ -93,7 +101,9 @@ export const PandaPopVideo: React.FC<PandaPopVideoProps> = ({
   }
 
   const watermarkVariant: WatermarkVariant =
-    introTheme === 'guess_the_word' || episodeVoicePrefix === 'GTW1_'
+    introTheme === 'project6' || episodeVoicePrefix === 'EP6_'
+      ? 'project6'
+      : introTheme === 'guess_the_word' || episodeVoicePrefix === 'GTW1_'
       ? 'guess_the_word'
       : introTheme === 'superhero' || episodeVoicePrefix === 'EP3_'
       ? 'superhero'
@@ -114,6 +124,7 @@ export const PandaPopVideo: React.FC<PandaPopVideoProps> = ({
           introFramesOverride={effectiveIntroFrames}
           musicSeed={musicSeed}
           excludeTrackIds={excludeTrackIds}
+          includeOnlyTrackIds={includeOnlyTrackIds}
           episodeVoicePrefix={episodeVoicePrefix}
         />
       )}
@@ -164,7 +175,9 @@ export const PandaPopVideo: React.FC<PandaPopVideoProps> = ({
             : 10;
 
         const localWatermark: WatermarkVariant =
-          introTheme === 'guess_the_word' || episodeVoicePrefix === 'GTW1_'
+          introTheme === 'project6' || episodeVoicePrefix === 'EP6_'
+            ? 'project6'
+            : introTheme === 'guess_the_word' || episodeVoicePrefix === 'GTW1_'
             ? 'guess_the_word'
             : introTheme === 'superhero' || episodeVoicePrefix === 'EP3_'
             ? 'superhero'
@@ -228,6 +241,7 @@ export const PandaPopVideo: React.FC<PandaPopVideoProps> = ({
             totalQuestions={quizzes.length}
             episodeVoicePrefix={episodeVoicePrefix}
             excludeTrackIds={excludeTrackIds}
+            includeOnlyTrackIds={includeOnlyTrackIds}
             enableStandaloneMusic={false}
             watermarkVariant={watermarkVariant}
             outroVariant={outroVariant}

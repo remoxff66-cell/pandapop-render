@@ -20,7 +20,7 @@ const GtwThumbnailLayout: React.FC<GtwThumbnailLayoutProps> = ({
   const stageBg =
     stageStyle === 'ocean_cyan'
       ? 'radial-gradient(circle at 50% 54%, #38BDF8 0%, #0284C7 48%, #0A2E7A 100%)'
-      : 'radial-gradient(circle at 50% 54%, #103A94 0%, #07205E 52%, #03103A 100%)';
+      : 'radial-gradient(circle at 50% 52%, #1D6FE8 0%, #0D449C 48%, #04154A 100%)';
 
   return (
     <AbsoluteFill
@@ -104,47 +104,31 @@ const GtwThumbnailLayout: React.FC<GtwThumbnailLayoutProps> = ({
             overflow: 'hidden',
           }}
         >
-          {/* Subtle Sunburst Glow behind Clues */}
-          <svg
-            viewBox="-700 -400 1400 800"
-            width="100%"
-            height="100%"
-            style={{ position: 'absolute', inset: 0, opacity: 0.18 }}
-          >
-            {Array.from({ length: 18 }).map((_, i) => (
-              <polygon
-                key={i}
-                points="0,0 -44,-900 44,-900"
-                fill="#FFFFFF"
-                transform={`rotate(${i * 20})`}
-              />
-            ))}
-          </svg>
-          {/* Bright Spotlight behind each emoji */}
+          {/* Bright Spotlight behind each emoji so Eye + Smartphone pop clearly */}
           <div
             style={{
               position: 'absolute',
-              left: 290,
+              left: 300,
               top: 280,
-              width: 380,
-              height: 380,
+              width: 440,
+              height: 440,
               transform: 'translate(-50%, -50%)',
               borderRadius: '50%',
               background:
-                'radial-gradient(circle, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0) 70%)',
+                'radial-gradient(circle, rgba(186,230,253,0.42) 0%, rgba(56,189,248,0.14) 45%, rgba(255,255,255,0) 72%)',
             }}
           />
           <div
             style={{
               position: 'absolute',
-              right: 290,
+              right: 300,
               top: 280,
-              width: 380,
-              height: 380,
+              width: 440,
+              height: 440,
               transform: 'translate(50%, -50%)',
               borderRadius: '50%',
               background:
-                'radial-gradient(circle, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0) 70%)',
+                'radial-gradient(circle, rgba(186,230,253,0.42) 0%, rgba(56,189,248,0.14) 45%, rgba(255,255,255,0) 72%)',
             }}
           />
         </div>

@@ -2353,5 +2353,650 @@
     "file": "voice/gtw1/GTW1_OUTRO_01.wav",
     "durationSec": 14.317,
     "durationFrames": 861
+  },
+  "EP6_INTRO_01": {
+    "file": "voice/ep6/EP6_INTRO_01.wav",
+    "durationSec": 4.156,
+    "durationFrames": 251
+  },
+  "EP6_INTRO_02": {
+    "file": "voice/ep6/EP6_INTRO_02.wav",
+    "durationSec": 6.036,
+    "durationFrames": 364
+  },
+  "EP6_INTRO_03": {
+    "file": "voice/ep6/EP6_INTRO_03.wav",
+    "durationSec": 4.315,
+    "durationFrames": 260
+  },
+  "EP6_INTRO_04": {
+    "file": "voice/ep6/EP6_INTRO_04.wav",
+    "durationSec": 3.657,
+    "durationFrames": 221
+  },
+  "EP6_LVL_EASY": {
+    "file": "voice/ep6/EP6_LVL_EASY.wav",
+    "durationSec": 2.41,
+    "durationFrames": 146
+  },
+  "EP6_Q01_START": {
+    "file": "voice/ep6/EP6_Q01_START.wav",
+    "durationSec": 3.068,
+    "durationFrames": 186
+  },
+  "EP6_Q01_REV": {
+    "file": "voice/ep6/EP6_Q01_REV.wav",
+    "durationSec": 2.869,
+    "durationFrames": 174
+  },
+  "EP6_Q02_START": {
+    "file": "voice/ep6/EP6_Q02_START.wav",
+    "durationSec": 2.031,
+    "durationFrames": 123
+  },
+  "EP6_Q02_REV": {
+    "file": "voice/ep6/EP6_Q02_REV.wav",
+    "durationSec": 3.677,
+    "durationFrames": 222
+  },
+  "EP6_Q03_START": {
+    "file": "voice/ep6/EP6_Q03_START.wav",
+    "durationSec": 2.574,
+    "durationFrames": 156
+  },
+  "EP6_Q03_REV": {
+    "file": "voice/ep6/EP6_Q03_REV.wav",
+    "durationSec": 2.5,
+    "durationFrames": 151
+  },
+  "EP6_Q04_START": {
+    "file": "voice/ep6/EP6_Q04_START.wav",
+    "durationSec": 3.467,
+    "durationFrames": 210
+  },
+  "EP6_Q04_REV": {
+    "file": "voice/ep6/EP6_Q04_REV.wav",
+    "durationSec": 2.749,
+    "durationFrames": 166
+  },
+  "EP6_Q05_START": {
+    "file": "voice/ep6/EP6_Q05_START.wav",
+    "durationSec": 2.694,
+    "durationFrames": 163
+  },
+  "EP6_Q05_REV": {
+    "file": "voice/ep6/EP6_Q05_REV.wav",
+    "durationSec": 3.028,
+    "durationFrames": 183
+  },
+  "EP6_Q06_START": {
+    "file": "voice/ep6/EP6_Q06_START.wav",
+    "durationSec": 2.734,
+    "durationFrames": 166
+  },
+  "EP6_Q06_REV": {
+    "file": "voice/ep6/EP6_Q06_REV.wav",
+    "durationSec": 2.884,
+    "durationFrames": 175
+  },
+  "EP6_Q07_START": {
+    "file": "voice/ep6/EP6_Q07_START.wav",
+    "durationSec": 2.42,
+    "durationFrames": 147
+  },
+  "EP6_Q07_REV": {
+    "file": "voice/ep6/EP6_Q07_REV.wav",
+    "durationSec": 2.49,
+    "durationFrames": 151
+  },
+  "EP6_Q08_START": {
+    "file": "voice/ep6/EP6_Q08_START.wav",
+    "durationSec": 3.033,
+    "durationFrames": 184
+  },
+  "EP6_Q08_REV": {
+    "file": "voice/ep6/EP6_Q08_REV.wav",
+    "durationSec": 1.786,
+    "durationFrames": 109
+  },
+  "EP6_Q09_START": {
+    "file": "voice/ep6/EP6_Q09_START.wav",
+    "durationSec": 2.724,
+    "durationFrames": 165
+  },
+  "EP6_Q09_REV": {
+    "file": "voice/ep6/EP6_Q09_REV.wav",
+    "durationSec": 2.784,
+    "durationFrames": 169
+  },
+  "EP6_Q10_START": {
+    "file": "voice/ep6/EP6_Q10_START.wav",
+    "durationSec": 2.614,
+    "durationFrames": 158
+  },
+  "EP6_Q10_REV": {
+    "file": "voice/ep6/EP6_Q10_REV.wav",
+    "durationSec": 2.704,
+    "durationFrames": 164
+  },
+  "EP6_Q11_START": {
+    "file": "voice/ep6/EP6_Q11_START.wav",
+    "durationSec": 2.619,
+    "durationFrames": 159
+  },
+  "EP6_Q11_REV": {
+    "file": "voice/ep6/EP6_Q11_REV.wav",
+    "durationSec": 2.639,
+    "durationFrames": 160
+  },
+  "EP6_Q12_START": {
+    "file": "voice/ep6/EP6_Q12_START.wav",
+    "durationSec": 2.066,
+    "durationFrames": 125
+  },
+  "EP6_Q12_REV": {
+    "file": "voice/ep6/EP6_Q12_REV.wav",
+    "durationSec": 2.475,
+    "durationFrames": 150
+  },
+  "EP6_LVL_MEDIUM": {
+    "file": "voice/ep6/EP6_LVL_MEDIUM.wav",
+    "durationSec": 2.42,
+    "durationFrames": 147
+  },
+  "EP6_Q13_START": {
+    "file": "voice/ep6/EP6_Q13_START.wav",
+    "durationSec": 3.138,
+    "durationFrames": 190
+  },
+  "EP6_Q13_REV": {
+    "file": "voice/ep6/EP6_Q13_REV.wav",
+    "durationSec": 3.173,
+    "durationFrames": 192
+  },
+  "EP6_Q14_START": {
+    "file": "voice/ep6/EP6_Q14_START.wav",
+    "durationSec": 2.749,
+    "durationFrames": 166
+  },
+  "EP6_Q14_REV": {
+    "file": "voice/ep6/EP6_Q14_REV.wav",
+    "durationSec": 2.964,
+    "durationFrames": 179
+  },
+  "EP6_Q15_START": {
+    "file": "voice/ep6/EP6_Q15_START.wav",
+    "durationSec": 2.534,
+    "durationFrames": 154
+  },
+  "EP6_Q15_REV": {
+    "file": "voice/ep6/EP6_Q15_REV.wav",
+    "durationSec": 2.624,
+    "durationFrames": 159
+  },
+  "EP6_Q16_START": {
+    "file": "voice/ep6/EP6_Q16_START.wav",
+    "durationSec": 2.894,
+    "durationFrames": 175
+  },
+  "EP6_Q16_REV": {
+    "file": "voice/ep6/EP6_Q16_REV.wav",
+    "durationSec": 3.213,
+    "durationFrames": 194
+  },
+  "EP6_Q17_START": {
+    "file": "voice/ep6/EP6_Q17_START.wav",
+    "durationSec": 2.564,
+    "durationFrames": 155
+  },
+  "EP6_Q17_REV": {
+    "file": "voice/ep6/EP6_Q17_REV.wav",
+    "durationSec": 2.485,
+    "durationFrames": 151
+  },
+  "EP6_Q18_START": {
+    "file": "voice/ep6/EP6_Q18_START.wav",
+    "durationSec": 2.28,
+    "durationFrames": 138
+  },
+  "EP6_Q18_REV": {
+    "file": "voice/ep6/EP6_Q18_REV.wav",
+    "durationSec": 3.103,
+    "durationFrames": 188
+  },
+  "EP6_Q19_START": {
+    "file": "voice/ep6/EP6_Q19_START.wav",
+    "durationSec": 2.814,
+    "durationFrames": 170
+  },
+  "EP6_Q19_REV": {
+    "file": "voice/ep6/EP6_Q19_REV.wav",
+    "durationSec": 2.938,
+    "durationFrames": 178
+  },
+  "EP6_Q20_START": {
+    "file": "voice/ep6/EP6_Q20_START.wav",
+    "durationSec": 2.28,
+    "durationFrames": 138
+  },
+  "EP6_Q20_REV": {
+    "file": "voice/ep6/EP6_Q20_REV.wav",
+    "durationSec": 2.25,
+    "durationFrames": 137
+  },
+  "EP6_Q21_START": {
+    "file": "voice/ep6/EP6_Q21_START.wav",
+    "durationSec": 2.599,
+    "durationFrames": 157
+  },
+  "EP6_Q21_REV": {
+    "file": "voice/ep6/EP6_Q21_REV.wav",
+    "durationSec": 3.083,
+    "durationFrames": 186
+  },
+  "EP6_Q22_START": {
+    "file": "voice/ep6/EP6_Q22_START.wav",
+    "durationSec": 2.983,
+    "durationFrames": 181
+  },
+  "EP6_Q22_REV": {
+    "file": "voice/ep6/EP6_Q22_REV.wav",
+    "durationSec": 2.47,
+    "durationFrames": 150
+  },
+  "EP6_Q23_START": {
+    "file": "voice/ep6/EP6_Q23_START.wav",
+    "durationSec": 3.058,
+    "durationFrames": 185
+  },
+  "EP6_Q23_REV": {
+    "file": "voice/ep6/EP6_Q23_REV.wav",
+    "durationSec": 2.599,
+    "durationFrames": 157
+  },
+  "EP6_Q24_START": {
+    "file": "voice/ep6/EP6_Q24_START.wav",
+    "durationSec": 2.15,
+    "durationFrames": 131
+  },
+  "EP6_Q24_REV": {
+    "file": "voice/ep6/EP6_Q24_REV.wav",
+    "durationSec": 2.175,
+    "durationFrames": 132
+  },
+  "EP6_Q25_START": {
+    "file": "voice/ep6/EP6_Q25_START.wav",
+    "durationSec": 2.599,
+    "durationFrames": 157
+  },
+  "EP6_Q25_REV": {
+    "file": "voice/ep6/EP6_Q25_REV.wav",
+    "durationSec": 2.34,
+    "durationFrames": 142
+  },
+  "EP6_Q26_START": {
+    "file": "voice/ep6/EP6_Q26_START.wav",
+    "durationSec": 3.198,
+    "durationFrames": 193
+  },
+  "EP6_Q26_REV": {
+    "file": "voice/ep6/EP6_Q26_REV.wav",
+    "durationSec": 2.225,
+    "durationFrames": 135
+  },
+  "EP6_Q27_START": {
+    "file": "voice/ep6/EP6_Q27_START.wav",
+    "durationSec": 2.569,
+    "durationFrames": 156
+  },
+  "EP6_Q27_REV": {
+    "file": "voice/ep6/EP6_Q27_REV.wav",
+    "durationSec": 2.854,
+    "durationFrames": 173
+  },
+  "EP6_Q28_START": {
+    "file": "voice/ep6/EP6_Q28_START.wav",
+    "durationSec": 3.143,
+    "durationFrames": 190
+  },
+  "EP6_Q28_REV": {
+    "file": "voice/ep6/EP6_Q28_REV.wav",
+    "durationSec": 2.21,
+    "durationFrames": 134
+  },
+  "EP6_Q29_START": {
+    "file": "voice/ep6/EP6_Q29_START.wav",
+    "durationSec": 2.539,
+    "durationFrames": 154
+  },
+  "EP6_Q29_REV": {
+    "file": "voice/ep6/EP6_Q29_REV.wav",
+    "durationSec": 2.729,
+    "durationFrames": 165
+  },
+  "EP6_Q30_START": {
+    "file": "voice/ep6/EP6_Q30_START.wav",
+    "durationSec": 2.23,
+    "durationFrames": 135
+  },
+  "EP6_Q30_REV": {
+    "file": "voice/ep6/EP6_Q30_REV.wav",
+    "durationSec": 1.951,
+    "durationFrames": 119
+  },
+  "EP6_LVL_HARD": {
+    "file": "voice/ep6/EP6_LVL_HARD.wav",
+    "durationSec": 2.42,
+    "durationFrames": 147
+  },
+  "EP6_Q31_START": {
+    "file": "voice/ep6/EP6_Q31_START.wav",
+    "durationSec": 3.378,
+    "durationFrames": 204
+  },
+  "EP6_Q31_REV": {
+    "file": "voice/ep6/EP6_Q31_REV.wav",
+    "durationSec": 2.634,
+    "durationFrames": 160
+  },
+  "EP6_Q32_START": {
+    "file": "voice/ep6/EP6_Q32_START.wav",
+    "durationSec": 2.47,
+    "durationFrames": 150
+  },
+  "EP6_Q32_REV": {
+    "file": "voice/ep6/EP6_Q32_REV.wav",
+    "durationSec": 2.28,
+    "durationFrames": 138
+  },
+  "EP6_Q33_START": {
+    "file": "voice/ep6/EP6_Q33_START.wav",
+    "durationSec": 2.17,
+    "durationFrames": 132
+  },
+  "EP6_Q33_REV": {
+    "file": "voice/ep6/EP6_Q33_REV.wav",
+    "durationSec": 2.539,
+    "durationFrames": 154
+  },
+  "EP6_Q34_START": {
+    "file": "voice/ep6/EP6_Q34_START.wav",
+    "durationSec": 3.088,
+    "durationFrames": 187
+  },
+  "EP6_Q34_REV": {
+    "file": "voice/ep6/EP6_Q34_REV.wav",
+    "durationSec": 2.475,
+    "durationFrames": 150
+  },
+  "EP6_Q35_START": {
+    "file": "voice/ep6/EP6_Q35_START.wav",
+    "durationSec": 2.38,
+    "durationFrames": 144
+  },
+  "EP6_Q35_REV": {
+    "file": "voice/ep6/EP6_Q35_REV.wav",
+    "durationSec": 2.894,
+    "durationFrames": 175
+  },
+  "EP6_Q36_START": {
+    "file": "voice/ep6/EP6_Q36_START.wav",
+    "durationSec": 3.502,
+    "durationFrames": 212
+  },
+  "EP6_Q36_REV": {
+    "file": "voice/ep6/EP6_Q36_REV.wav",
+    "durationSec": 2.5,
+    "durationFrames": 151
+  },
+  "EP6_Q37_START": {
+    "file": "voice/ep6/EP6_Q37_START.wav",
+    "durationSec": 2.829,
+    "durationFrames": 171
+  },
+  "EP6_Q37_REV": {
+    "file": "voice/ep6/EP6_Q37_REV.wav",
+    "durationSec": 2.405,
+    "durationFrames": 146
+  },
+  "EP6_Q38_START": {
+    "file": "voice/ep6/EP6_Q38_START.wav",
+    "durationSec": 2.25,
+    "durationFrames": 137
+  },
+  "EP6_Q38_REV": {
+    "file": "voice/ep6/EP6_Q38_REV.wav",
+    "durationSec": 2.29,
+    "durationFrames": 139
+  },
+  "EP6_Q39_START": {
+    "file": "voice/ep6/EP6_Q39_START.wav",
+    "durationSec": 2.35,
+    "durationFrames": 142
+  },
+  "EP6_Q39_REV": {
+    "file": "voice/ep6/EP6_Q39_REV.wav",
+    "durationSec": 2.629,
+    "durationFrames": 159
+  },
+  "EP6_Q40_START": {
+    "file": "voice/ep6/EP6_Q40_START.wav",
+    "durationSec": 2.315,
+    "durationFrames": 140
+  },
+  "EP6_Q40_REV": {
+    "file": "voice/ep6/EP6_Q40_REV.wav",
+    "durationSec": 2.549,
+    "durationFrames": 154
+  },
+  "EP6_Q41_START": {
+    "file": "voice/ep6/EP6_Q41_START.wav",
+    "durationSec": 2.425,
+    "durationFrames": 147
+  },
+  "EP6_Q41_REV": {
+    "file": "voice/ep6/EP6_Q41_REV.wav",
+    "durationSec": 2.48,
+    "durationFrames": 150
+  },
+  "EP6_Q42_START": {
+    "file": "voice/ep6/EP6_Q42_START.wav",
+    "durationSec": 2.879,
+    "durationFrames": 174
+  },
+  "EP6_Q42_REV": {
+    "file": "voice/ep6/EP6_Q42_REV.wav",
+    "durationSec": 2.993,
+    "durationFrames": 181
+  },
+  "EP6_Q43_START": {
+    "file": "voice/ep6/EP6_Q43_START.wav",
+    "durationSec": 2.969,
+    "durationFrames": 180
+  },
+  "EP6_Q43_REV": {
+    "file": "voice/ep6/EP6_Q43_REV.wav",
+    "durationSec": 2.973,
+    "durationFrames": 180
+  },
+  "EP6_Q44_START": {
+    "file": "voice/ep6/EP6_Q44_START.wav",
+    "durationSec": 3.457,
+    "durationFrames": 209
+  },
+  "EP6_Q44_REV": {
+    "file": "voice/ep6/EP6_Q44_REV.wav",
+    "durationSec": 2.584,
+    "durationFrames": 157
+  },
+  "EP6_Q45_START": {
+    "file": "voice/ep6/EP6_Q45_START.wav",
+    "durationSec": 2.619,
+    "durationFrames": 159
+  },
+  "EP6_Q45_REV": {
+    "file": "voice/ep6/EP6_Q45_REV.wav",
+    "durationSec": 2.934,
+    "durationFrames": 178
+  },
+  "EP6_Q46_START": {
+    "file": "voice/ep6/EP6_Q46_START.wav",
+    "durationSec": 3.068,
+    "durationFrames": 186
+  },
+  "EP6_Q46_REV": {
+    "file": "voice/ep6/EP6_Q46_REV.wav",
+    "durationSec": 2.839,
+    "durationFrames": 172
+  },
+  "EP6_Q47_START": {
+    "file": "voice/ep6/EP6_Q47_START.wav",
+    "durationSec": 3.108,
+    "durationFrames": 188
+  },
+  "EP6_Q47_REV": {
+    "file": "voice/ep6/EP6_Q47_REV.wav",
+    "durationSec": 2.978,
+    "durationFrames": 180
+  },
+  "EP6_Q48_START": {
+    "file": "voice/ep6/EP6_Q48_START.wav",
+    "durationSec": 2.34,
+    "durationFrames": 142
+  },
+  "EP6_Q48_REV": {
+    "file": "voice/ep6/EP6_Q48_REV.wav",
+    "durationSec": 2.48,
+    "durationFrames": 150
+  },
+  "EP6_LVL_IMPOSSIBLE": {
+    "file": "voice/ep6/EP6_LVL_IMPOSSIBLE.wav",
+    "durationSec": 2.983,
+    "durationFrames": 181
+  },
+  "EP6_Q49_START": {
+    "file": "voice/ep6/EP6_Q49_START.wav",
+    "durationSec": 3.931,
+    "durationFrames": 237
+  },
+  "EP6_Q49_REV": {
+    "file": "voice/ep6/EP6_Q49_REV.wav",
+    "durationSec": 2.345,
+    "durationFrames": 142
+  },
+  "EP6_Q50_START": {
+    "file": "voice/ep6/EP6_Q50_START.wav",
+    "durationSec": 2.525,
+    "durationFrames": 153
+  },
+  "EP6_Q50_REV": {
+    "file": "voice/ep6/EP6_Q50_REV.wav",
+    "durationSec": 2.649,
+    "durationFrames": 160
+  },
+  "EP6_Q51_START": {
+    "file": "voice/ep6/EP6_Q51_START.wav",
+    "durationSec": 2.589,
+    "durationFrames": 157
+  },
+  "EP6_Q51_REV": {
+    "file": "voice/ep6/EP6_Q51_REV.wav",
+    "durationSec": 2.48,
+    "durationFrames": 150
+  },
+  "EP6_Q52_START": {
+    "file": "voice/ep6/EP6_Q52_START.wav",
+    "durationSec": 2.779,
+    "durationFrames": 168
+  },
+  "EP6_Q52_REV": {
+    "file": "voice/ep6/EP6_Q52_REV.wav",
+    "durationSec": 3.308,
+    "durationFrames": 200
+  },
+  "EP6_Q53_START": {
+    "file": "voice/ep6/EP6_Q53_START.wav",
+    "durationSec": 2.185,
+    "durationFrames": 133
+  },
+  "EP6_Q53_REV": {
+    "file": "voice/ep6/EP6_Q53_REV.wav",
+    "durationSec": 2.998,
+    "durationFrames": 181
+  },
+  "EP6_Q54_START": {
+    "file": "voice/ep6/EP6_Q54_START.wav",
+    "durationSec": 2.305,
+    "durationFrames": 140
+  },
+  "EP6_Q54_REV": {
+    "file": "voice/ep6/EP6_Q54_REV.wav",
+    "durationSec": 2.599,
+    "durationFrames": 157
+  },
+  "EP6_Q55_START": {
+    "file": "voice/ep6/EP6_Q55_START.wav",
+    "durationSec": 3.248,
+    "durationFrames": 196
+  },
+  "EP6_Q55_REV": {
+    "file": "voice/ep6/EP6_Q55_REV.wav",
+    "durationSec": 2.724,
+    "durationFrames": 165
+  },
+  "EP6_Q56_START": {
+    "file": "voice/ep6/EP6_Q56_START.wav",
+    "durationSec": 2.629,
+    "durationFrames": 159
+  },
+  "EP6_Q56_REV": {
+    "file": "voice/ep6/EP6_Q56_REV.wav",
+    "durationSec": 2.32,
+    "durationFrames": 141
+  },
+  "EP6_Q57_START": {
+    "file": "voice/ep6/EP6_Q57_START.wav",
+    "durationSec": 2.325,
+    "durationFrames": 141
+  },
+  "EP6_Q57_REV": {
+    "file": "voice/ep6/EP6_Q57_REV.wav",
+    "durationSec": 3.128,
+    "durationFrames": 189
+  },
+  "EP6_Q58_START": {
+    "file": "voice/ep6/EP6_Q58_START.wav",
+    "durationSec": 3.038,
+    "durationFrames": 184
+  },
+  "EP6_Q58_REV": {
+    "file": "voice/ep6/EP6_Q58_REV.wav",
+    "durationSec": 2.44,
+    "durationFrames": 148
+  },
+  "EP6_Q59_START": {
+    "file": "voice/ep6/EP6_Q59_START.wav",
+    "durationSec": 3.313,
+    "durationFrames": 200
+  },
+  "EP6_Q59_REV": {
+    "file": "voice/ep6/EP6_Q59_REV.wav",
+    "durationSec": 2.744,
+    "durationFrames": 166
+  },
+  "EP6_Q60_START": {
+    "file": "voice/ep6/EP6_Q60_START.wav",
+    "durationSec": 2.46,
+    "durationFrames": 149
+  },
+  "EP6_Q60_REV": {
+    "file": "voice/ep6/EP6_Q60_REV.wav",
+    "durationSec": 3.797,
+    "durationFrames": 229
+  },
+  "EP6_OUTRO_01": {
+    "file": "voice/ep6/EP6_OUTRO_01.wav",
+    "durationSec": 8.92,
+    "durationFrames": 537
   }
 }

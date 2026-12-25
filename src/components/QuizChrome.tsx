@@ -21,6 +21,10 @@ export const GUESS_WORD_FONT =
   "'Luckiest Guy', 'Baloo 2', 'Arial Black', sans-serif";
 export const GUESS_WORD_NUM_FONT =
   "'Baloo 2', 'Luckiest Guy', 'Arial Black', sans-serif";
+export const PROJECT6_HEADER_FONT =
+  "'Lilita One', 'Bungee', 'Arial Black', sans-serif";
+export const PROJECT6_NUM_FONT =
+  "'Bungee', 'Lilita One', 'Arial Black', sans-serif";
 
 export function renderFoodThemedWord(
   text: string,
@@ -410,6 +414,113 @@ export function renderGuessWordHeaderWord(
   );
 }
 
+/**
+ * Project 6 Header Typography:
+ * - Clean, ultra-readable `Lilita One` display font with smooth gradient fill
+ *   (no busy internal dots/stripes so letters read effortlessly at any speed)
+ */
+export function renderProject6HeaderWord(
+  text: string,
+  variant: 'ice' | 'gold' | 'crimson',
+  fontSize: number
+): React.ReactNode {
+  if (!text) return null;
+
+  const fillGrad =
+    variant === 'gold'
+      ? 'linear-gradient(180deg, #FFF79A 0%, #FFD426 52%, #FF9500 100%)'
+      : variant === 'crimson'
+      ? 'linear-gradient(180deg, #FFE4E6 0%, #FB7185 52%, #E11D48 100%)'
+      : 'linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 55%, #DBEAFE 100%)';
+
+  return (
+    <span
+      style={{
+        position: 'relative',
+        display: 'inline-block',
+        fontFamily: PROJECT6_HEADER_FONT,
+        fontWeight: 400,
+        fontSize,
+        letterSpacing: 3.0,
+        lineHeight: 1.04,
+      }}
+    >
+      {/* Outer Pure White Die-Cut Sticker Halo + Hard 3D Shadow */}
+      <span
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          color: '#FFFFFF',
+          WebkitTextStroke: '21px #FFFFFF',
+          paintOrder: 'stroke fill',
+          filter: 'drop-shadow(0 7px 0 rgba(8, 12, 42, 0.42))',
+        }}
+      >
+        {text}
+      </span>
+      {/* Crisp Inner Ink Outline */}
+      <span
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          color: '#0D1B4C',
+          WebkitTextStroke: '11px #0D1B4C',
+          paintOrder: 'stroke fill',
+        }}
+      >
+        {text}
+      </span>
+      {/* Clean Smooth Gradient Fill */}
+      <span
+        style={{
+          position: 'relative',
+          backgroundImage: fillGrad,
+          WebkitBackgroundClip: 'text',
+          backgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          color: 'transparent',
+        }}
+      >
+        {text}
+      </span>
+    </span>
+  );
+}
+
+/**
+ * Highlighted Box Badge for numbers in titles (e.g. the "4" in "SPOT [4] IMPOSTERS").
+ */
+export const Project6NumberHighlightBox: React.FC<{
+  numText: string;
+  fontSize?: number;
+}> = ({ numText, fontSize = 68 }) => (
+  <span
+    style={{
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minWidth: Math.round(fontSize * 1.18),
+      height: Math.round(fontSize * 1.14),
+      padding: '0 14px',
+      borderRadius: 20,
+      background: 'linear-gradient(180deg, #FF5E7E 0%, #E11D48 62%, #9F1239 100%)',
+      border: '5px solid #FFFFFF',
+      boxShadow:
+        '0 7px 0 rgba(8, 12, 42, 0.45), 0 0 22px rgba(255, 94, 126, 0.65), inset 0 3px 6px rgba(255,255,255,0.4)',
+      fontFamily: PROJECT6_HEADER_FONT,
+      fontSize,
+      lineHeight: 1,
+      color: '#FFE135',
+      WebkitTextStroke: '4px #0D1B4C',
+      paintOrder: 'stroke fill',
+    }}
+  >
+    {numText}
+  </span>
+);
+
 const DIFFICULTY_STAR_META: Array<{
   level: DifficultyLevel;
   color: string;
@@ -420,6 +531,131 @@ const DIFFICULTY_STAR_META: Array<{
   { level: 'hard', color: '#FF3B5C', glow: 'rgba(255,59,92,0.95)' },
   { level: 'impossible', color: '#E879F9', glow: 'rgba(232,121,249,0.95)' },
 ];
+
+const DIFFICULTY_LEVEL_INDEX: Record<DifficultyLevel, number> = {
+  easy: 1,
+  medium: 2,
+  hard: 3,
+  impossible: 4,
+};
+
+/**
+ * Project 6 Modified Quiz Number Plate:
+ * - Bright Royal-Blue & Gold glossy arcade crest with crisp white sticker halo
+ * - Displays 4 stars (Easy=1 Green, Medium=2 Gold, Hard=3 Red, Impossible=4 Magenta)
+ *   where active stars light up in the current difficulty mode's signature color
+ */
+export const Project6SerialBadge: React.FC<{
+  serialText: string;
+  difficulty?: DifficultyLevel;
+}> = ({ serialText, difficulty = 'easy' }) => {
+  const activeCount = DIFFICULTY_LEVEL_INDEX[difficulty];
+  const activeMeta = DIFFICULTY_STAR_META[activeCount - 1];
+
+  return (
+    <div
+      style={{
+        position: 'relative',
+        width: '100%',
+        height: '100%',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <svg
+        viewBox="0 0 212 150"
+        width="100%"
+        height="100%"
+        style={{ position: 'absolute', inset: 0 }}
+      >
+        <defs>
+          <linearGradient id="p6-badge-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FFF59D" />
+            <stop offset="48%" stopColor="#FFD426" />
+            <stop offset="100%" stopColor="#FF8C00" />
+          </linearGradient>
+          <linearGradient id="p6-badge-core" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#3B82F6" />
+            <stop offset="50%" stopColor="#1D4ED8" />
+            <stop offset="100%" stopColor="#0F256E" />
+          </linearGradient>
+        </defs>
+        {/* Outer White Sticker Halo + Rounded Crest Body */}
+        <path
+          d="M 46 10 L 166 10 Q 196 10 196 40 L 196 96 Q 196 126 166 132 L 106 142 L 46 132 Q 16 126 16 96 L 16 40 Q 16 10 46 10 Z"
+          fill="url(#p6-badge-rim)"
+          stroke="#FFFFFF"
+          strokeWidth="7"
+          strokeLinejoin="round"
+        />
+        {/* Inner Glossy Royal-Blue Crest */}
+        <path
+          d="M 50 19 L 162 19 Q 186 19 186 43 L 186 93 Q 186 117 162 123 L 106 132 L 50 123 Q 26 117 26 93 L 26 43 Q 26 19 50 19 Z"
+          fill="url(#p6-badge-core)"
+          stroke="#0A1747"
+          strokeWidth="4.5"
+          strokeLinejoin="round"
+        />
+        {/* Top glossy arc */}
+        <rect
+          x="42"
+          y="25"
+          width="128"
+          height="18"
+          rx="9"
+          fill="rgba(255,255,255,0.28)"
+        />
+        {/* 4 Difficulty Mode Stars neatly tucked along bottom of crest */}
+        {DIFFICULTY_STAR_META.map((st, idx) => {
+          const cx = 56 + idx * 33;
+          const cy = 104;
+          const isActive = idx < activeCount;
+          const r = isActive ? 12 : 9;
+          const pts = Array.from({ length: 10 })
+            .map((_, pIdx) => {
+              const ang = -Math.PI / 2 + (pIdx * Math.PI) / 5;
+              const rad = pIdx % 2 === 0 ? r : r * 0.45;
+              return `${(cx + Math.cos(ang) * rad).toFixed(1)},${(cy + Math.sin(ang) * rad).toFixed(1)}`;
+            })
+            .join(' ');
+          return (
+            <polygon
+              key={st.level}
+              points={pts}
+              fill={isActive ? activeMeta.color : 'rgba(255,255,255,0.20)'}
+              stroke={isActive ? '#FFFFFF' : 'rgba(255,255,255,0.42)'}
+              strokeWidth={isActive ? 2.2 : 1.2}
+              style={
+                isActive
+                  ? { filter: `drop-shadow(0 0 6px ${activeMeta.glow})` }
+                  : undefined
+              }
+            />
+          );
+        })}
+      </svg>
+      <div
+        style={{
+          position: 'absolute',
+          left: '50%',
+          top: '39%',
+          transform: 'translate(-50%, -50%)',
+          fontFamily: PROJECT6_HEADER_FONT,
+          fontWeight: 400,
+          fontSize: 58,
+          color: '#FFE135',
+          WebkitTextStroke: '5px #0A1747',
+          paintOrder: 'stroke fill',
+          textShadow: '0 4px 0 #060D2B',
+          lineHeight: 1,
+        }}
+      >
+        {serialText}
+      </div>
+    </div>
+  );
+};
 
 export const GuessWordSerialBadge: React.FC<{
   serialText: string;
@@ -656,8 +892,8 @@ interface QuizChromeProps {
   customRevealVoiceSrc?: string;
   /** Optional voiceover cue ID prefix (defaults to 'Q'; null disables auto cue lookup) */
   voiceCuePrefix?: string | null;
-  /** Optional chrome visual variant ('default' vs 'guess_the_word') */
-  chromeVariant?: 'default' | 'guess_the_word';
+  /** Optional chrome visual variant ('default' | 'guess_the_word' | 'project6') */
+  chromeVariant?: 'default' | 'guess_the_word' | 'project6';
   /** Optional difficulty level for mode-colored star indicator */
   difficulty?: DifficultyLevel;
   children: React.ReactNode;
@@ -719,10 +955,17 @@ export const QuizChrome: React.FC<QuizChromeProps> = ({
     .join(' ').length;
   const isFoodEpisode = voiceCuePrefix === 'EP2_Q';
   const isSuperheroEpisode = voiceCuePrefix === 'EP3_Q';
+  const isProject6 =
+    chromeVariant === 'project6' || voiceCuePrefix === 'EP6_Q';
   const isGuessTheWord =
-    chromeVariant === 'guess_the_word' || voiceCuePrefix === 'GTW1_Q';
+    !isProject6 &&
+    (chromeVariant === 'guess_the_word' || voiceCuePrefix === 'GTW1_Q');
   const isVillainPrompt = promptHighlight.toUpperCase().includes('VILLAIN');
-  const baseFontSize = isGuessTheWord
+  const baseFontSize = isProject6
+    ? fullTitleLength > 24
+      ? 66
+      : 78
+    : isGuessTheWord
     ? fullTitleLength > 24
       ? 62
       : 74
@@ -735,7 +978,11 @@ export const QuizChrome: React.FC<QuizChromeProps> = ({
     : fullTitleLength > 24
     ? 54
     : 62;
-  const highlightFontSize = isGuessTheWord
+  const highlightFontSize = isProject6
+    ? fullTitleLength > 24
+      ? 72
+      : 84
+    : isGuessTheWord
     ? fullTitleLength > 24
       ? 68
       : 82
@@ -768,7 +1015,9 @@ export const QuizChrome: React.FC<QuizChromeProps> = ({
           paletteKey={paletteKey}
           showWatermark={showWatermark}
           watermarkVariant={
-            isGuessTheWord
+            isProject6
+              ? 'project6'
+              : isGuessTheWord
               ? 'guess_the_word'
               : isSuperheroEpisode
               ? 'superhero'
@@ -849,7 +1098,9 @@ export const QuizChrome: React.FC<QuizChromeProps> = ({
           zIndex: 30,
         }}
       >
-        {isGuessTheWord ? (
+        {isProject6 ? (
+          <Project6SerialBadge serialText={serialText} difficulty={difficulty} />
+        ) : isGuessTheWord ? (
           <GuessWordSerialBadge serialText={serialText} difficulty={difficulty} />
         ) : isSuperheroEpisode ? (
           <SuperheroSerialBadge serialText={serialText} />
@@ -887,16 +1138,16 @@ export const QuizChrome: React.FC<QuizChromeProps> = ({
         style={{
           position: 'absolute',
           left: '50%',
-          top: isGuessTheWord ? 52 : isFoodEpisode ? 32 : 38,
+          top: isProject6 ? 34 : isGuessTheWord ? 52 : isFoodEpisode ? 32 : 38,
           transform: `translateX(-50%) scale(${uiPop * promptScale})`,
           display: 'flex',
           alignItems: 'center',
-          gap: isGuessTheWord ? 28 : isFoodEpisode ? 20 : 18,
+          gap: isProject6 ? 24 : isGuessTheWord ? 28 : isFoodEpisode ? 20 : 18,
           whiteSpace: 'nowrap',
           zIndex: 30,
         }}
       >
-        {resolvedLeftIcon && (
+        {!isProject6 && resolvedLeftIcon && (
           <img
             src={resolvedLeftIcon}
             alt=""
@@ -910,7 +1161,28 @@ export const QuizChrome: React.FC<QuizChromeProps> = ({
             }}
           />
         )}
-        {isGuessTheWord ? (
+        {isProject6 ? (
+          <>
+            {promptPrefix.trim().endsWith(' 4') ? (
+              <>
+                {renderProject6HeaderWord(
+                  promptPrefix.replace(/\s+4$/, ''),
+                  'ice',
+                  baseFontSize
+                )}
+                <Project6NumberHighlightBox numText="4" fontSize={baseFontSize - 4} />
+              </>
+            ) : (
+              renderProject6HeaderWord(promptPrefix, 'ice', baseFontSize)
+            )}
+            {renderProject6HeaderWord(
+              promptHighlight,
+              promptHighlight.toUpperCase().includes('TRAP') ? 'crimson' : 'gold',
+              highlightFontSize
+            )}
+            {renderProject6HeaderWord(promptSuffix, 'ice', baseFontSize)}
+          </>
+        ) : isGuessTheWord ? (
           <>
             {renderGuessWordHeaderWord(promptPrefix, 'main', baseFontSize)}
             {renderGuessWordHeaderWord(
@@ -954,7 +1226,7 @@ export const QuizChrome: React.FC<QuizChromeProps> = ({
             {renderCartoonWord(promptSuffix, '#FFFFFF', baseFontSize)}
           </>
         )}
-        {resolvedRightIcon && (
+        {!isProject6 && resolvedRightIcon && (
           <img
             src={resolvedRightIcon}
             alt=""
@@ -1039,13 +1311,15 @@ export const QuizChrome: React.FC<QuizChromeProps> = ({
       {/* Optional top-layer overlays (e.g., answer marks above box) */}
       {overlayChildren}
 
-      {/* Bottom Timer Bar + Sliding Panda Head Marker */}
+      {/* Bottom Timer Bar + Sliding Icon Marker */}
       <TimerBar
         appearFrame={timerAppearFrame}
         startFrame={timerStartFrame}
         durationFrames={timerDurationFrames}
         variant={
-          isGuessTheWord
+          isProject6
+            ? 'project6'
+            : isGuessTheWord
             ? 'guess_the_word'
             : isSuperheroEpisode
             ? 'superhero'

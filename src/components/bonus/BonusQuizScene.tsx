@@ -1,8 +1,10 @@
 import React from 'react';
 import { PandaPopAudioMixer } from '../../audio/AudioMixer';
 import {
+  EPISODE_1_2_3_USED_BGM_IDS,
   EPISODE_1_AND_2_USED_BGM_IDS,
   EPISODE_1_USED_BGM_IDS,
+  PROJECT6_NEW_BGM_IDS,
 } from '../../audio/bgmRotation';
 import { BonusQuizItem } from '../../types';
 import { CorrectShadowQuiz } from './CorrectShadowQuiz';
@@ -14,6 +16,7 @@ import { ShuffleBoxQuiz } from './ShuffleBoxQuiz';
 import { ShuffleDoorQuiz } from './ShuffleDoorQuiz';
 import { SpotDifferencesQuiz } from './SpotDifferencesQuiz';
 import { SpotImposterQuiz } from './SpotImposterQuiz';
+import { ZoomInMysteryQuiz } from './ZoomInMysteryQuiz';
 
 interface BonusQuizSceneProps {
   quiz: BonusQuizItem;
@@ -55,6 +58,9 @@ export const BonusQuizScene: React.FC<BonusQuizSceneProps> = ({
     case 'memory_check':
       content = <MemoryCheckQuiz quiz={quiz} />;
       break;
+    case 'zoom_in_mystery':
+      content = <ZoomInMysteryQuiz quiz={quiz} />;
+      break;
   }
 
   return (
@@ -70,7 +76,12 @@ export const BonusQuizScene: React.FC<BonusQuizSceneProps> = ({
               ? EPISODE_1_USED_BGM_IDS
               : quiz.voiceCuePrefix === 'EP3_Q'
               ? EPISODE_1_AND_2_USED_BGM_IDS
+              : quiz.voiceCuePrefix === 'GTW1_Q'
+              ? EPISODE_1_2_3_USED_BGM_IDS
               : undefined
+          }
+          includeOnlyTrackIds={
+            quiz.voiceCuePrefix === 'EP6_Q' ? PROJECT6_NEW_BGM_IDS : undefined
           }
           episodeVoicePrefix={
             quiz.voiceCuePrefix === 'EP2_Q'
@@ -79,6 +90,8 @@ export const BonusQuizScene: React.FC<BonusQuizSceneProps> = ({
               ? 'EP3_'
               : quiz.voiceCuePrefix === 'GTW1_Q'
               ? 'GTW1_'
+              : quiz.voiceCuePrefix === 'EP6_Q'
+              ? 'EP6_'
               : ''
           }
         />

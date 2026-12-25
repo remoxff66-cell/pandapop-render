@@ -1,5 +1,5 @@
 import React, { useId } from 'react';
-import { staticFile } from 'remotion';
+import { spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { JigsawTabs } from '../../types';
 
 export function useSafeSvgId(prefix: string): string {
@@ -613,5 +613,139 @@ export const PicnicParkArtwork: React.FC<{ variant: 'left' | 'right' }> = ({
         </g>
       )}
     </svg>
+  );
+};
+
+/**
+ * Glossy round red Cancel (✕) icon for Mystery Box traps (no skull emoji, no square border).
+ */
+export const RoundCancelTrapIcon: React.FC<{ size?: number }> = ({ size = 270 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 120 120"
+    style={{ filter: 'drop-shadow(0 12px 22px rgba(0,0,0,0.45))' }}
+  >
+    <defs>
+      <linearGradient id="trapCancelGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stopColor="#FF5A5F" />
+        <stop offset="55%" stopColor="#DC2626" />
+        <stop offset="100%" stopColor="#991B1B" />
+      </linearGradient>
+    </defs>
+    <circle
+      cx="60"
+      cy="60"
+      r="54"
+      fill="url(#trapCancelGrad)"
+      stroke="#FFFFFF"
+      strokeWidth="7"
+    />
+    <ellipse cx="60" cy="30" rx="34" ry="14" fill="rgba(255,255,255,0.22)" />
+    <path
+      d="M 38 38 L 82 82 M 82 38 L 38 82"
+      stroke="#FFFFFF"
+      strokeWidth="15"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
+const CELEBRATION_PARTICLES = [
+  { side: 'L', x: 56, y: 245, color: '#FFD426', kind: 'star', size: 42, delay: 0, rot: -18 },
+  { side: 'L', x: 118, y: 360, color: '#38BDF8', kind: 'ribbon', size: 30, delay: 2, rot: 28 },
+  { side: 'L', x: 48, y: 470, color: '#F472B6', kind: 'star', size: 34, delay: 3, rot: 14 },
+  { side: 'L', x: 132, y: 585, color: '#4ADE80', kind: 'ribbon', size: 32, delay: 4, rot: -32 },
+  { side: 'L', x: 64, y: 710, color: '#FBBF24', kind: 'star', size: 38, delay: 1, rot: 22 },
+  { side: 'L', x: 115, y: 815, color: '#A78BFA', kind: 'dot', size: 22, delay: 5, rot: 0 },
+  { side: 'R', x: 1864, y: 245, color: '#FFD426', kind: 'star', size: 42, delay: 0, rot: 18 },
+  { side: 'R', x: 1802, y: 360, color: '#F472B6', kind: 'ribbon', size: 30, delay: 2, rot: -28 },
+  { side: 'R', x: 1872, y: 470, color: '#4ADE80', kind: 'star', size: 34, delay: 3, rot: -14 },
+  { side: 'R', x: 1788, y: 585, color: '#38BDF8', kind: 'ribbon', size: 32, delay: 4, rot: 32 },
+  { side: 'R', x: 1856, y: 710, color: '#FBBF24', kind: 'star', size: 38, delay: 1, rot: -22 },
+  { side: 'R', x: 1805, y: 815, color: '#FB7185', kind: 'dot', size: 22, delay: 5, rot: 0 },
+] as const;
+
+/**
+ * Side-bursting stars & confetti ribbons rendered on left/right edges when a bonus quiz is won.
+ */
+export const BonusCelebrationOverlay: React.FC<{ startFrame: number }> = ({
+  startFrame,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const local = frame - startFrame;
+  if (local < 0) return null;
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        inset: 0,
+        pointerEvents: 'none',
+        zIndex: 32,
+      }}
+    >
+      {CELEBRATION_PARTICLES.map((p, idx) => {
+        const pop = spring({
+          frame: Math.max(0, local - p.delay),
+          fps,
+          config: { damping: 10, stiffness: 190 },
+        });
+        const floatY = Math.sin((local + idx * 9) * 0.14) * 10;
+        const spin = p.rot + Math.sin((local + idx * 5) * 0.1) * 14;
+        const driftX = (p.side === 'L' ? 1 : -1) * (1 - pop) * 44;
+
+        return (
+          <div
+            key={idx}
+            style={{
+              position: 'absolute',
+              left: p.x - p.size / 2 + driftX,
+              top: p.y - p.size / 2 + floatY,
+              width: p.size,
+              height: p.size,
+              opacity: Math.min(1, pop * 1.15),
+              transform: `scale(${pop}) rotate(${spin}deg)`,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.32))',
+            }}
+          >
+            {p.kind === 'star' ? (
+              <svg width={p.size} height={p.size} viewBox="0 0 24 24">
+                <path
+                  d="M12 1.5l2.9 6.3 6.9.8-5.1 4.8 1.4 6.9L12 16.9l-6.1 3.4 1.4-6.9-5.1-4.8 6.9-.8z"
+                  fill={p.color}
+                  stroke="#FFFFFF"
+                  strokeWidth="1.5"
+                />
+              </svg>
+            ) : p.kind === 'ribbon' ? (
+              <div
+                style={{
+                  width: p.size * 0.42,
+                  height: p.size,
+                  borderRadius: 6,
+                  backgroundColor: p.color,
+                  border: '2px solid #FFFFFF',
+                }}
+              />
+            ) : (
+              <div
+                style={{
+                  width: p.size,
+                  height: p.size,
+                  borderRadius: '50%',
+                  backgroundColor: p.color,
+                  border: '2.5px solid #FFFFFF',
+                }}
+              />
+            )}
+          </div>
+        );
+      })}
+    </div>
   );
 };

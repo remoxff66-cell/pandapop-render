@@ -125,7 +125,7 @@ export interface QuizItem {
   timerFrames?: number;
   revealFrames?: number;
   /** Optional chrome style override */
-  chromeVariant?: 'default' | 'guess_the_word';
+  chromeVariant?: 'default' | 'guess_the_word' | 'project6';
   /** 0-based row and col of the odd item */
   oddRow: number;
   oddCol: number;
@@ -142,10 +142,11 @@ export type BonusQuizType =
   | 'spot_differences'
   | 'spot_imposter'
   | 'mystery_box'
-  | 'memory_check';
+  | 'memory_check'
+  | 'zoom_in_mystery';
 
-export type WatermarkVariant = 'panda' | 'superhero' | 'guess_the_word';
-export type EpisodeTheme = 'animals' | 'food' | 'superhero' | 'guess_the_word';
+export type WatermarkVariant = 'panda' | 'superhero' | 'guess_the_word' | 'project6';
+export type EpisodeTheme = 'animals' | 'food' | 'superhero' | 'guess_the_word' | 'project6';
 
 export interface BaseBonusQuizItem {
   kind: 'bonus';
@@ -166,7 +167,7 @@ export interface BaseBonusQuizItem {
   /** Optional voiceover cue ID prefix (defaults to 'Q'; set to 'EP2_Q' or null for new episodes) */
   voiceCuePrefix?: string | null;
   /** Optional chrome style override */
-  chromeVariant?: 'default' | 'guess_the_word';
+  chromeVariant?: 'default' | 'guess_the_word' | 'project6';
 }
 
 export interface GuessTheWordClue {
@@ -374,6 +375,7 @@ export interface MysteryBoxItemOption {
 export interface MysteryBoxBonusItem extends BaseBonusQuizItem {
   bonusType: 'mystery_box';
   boxImageSrc: string;
+  backgroundImageSrc?: string;
   boxes: MysteryBoxItemOption[];
 }
 
@@ -386,6 +388,22 @@ export interface MemoryCheckBonusItem extends BaseBonusQuizItem {
   preTimerFrames?: number;
 }
 
+export interface ZoomInOptionItem {
+  id: number; // 1..4
+  imageSrc?: string;
+  emojiCode?: string;
+  label?: string;
+  rotationDeg?: number;
+}
+
+export interface ZoomInMysteryBonusItem extends BaseBonusQuizItem {
+  bonusType: 'zoom_in_mystery';
+  zoomImageSrc: string;
+  revealImageSrc?: string;
+  options: ZoomInOptionItem[];
+  correctOptionId: number;
+}
+
 export type BonusQuizItem =
   | CorrectShadowBonusItem
   | ShuffleBoxBonusItem
@@ -395,7 +413,8 @@ export type BonusQuizItem =
   | SpotDifferencesBonusItem
   | SpotImposterBonusItem
   | MysteryBoxBonusItem
-  | MemoryCheckBonusItem;
+  | MemoryCheckBonusItem
+  | ZoomInMysteryBonusItem;
 
 export type AnyQuizItem = QuizItem | GuessTheWordQuizItem | BonusQuizItem;
 

@@ -13,7 +13,7 @@ import {
   SpotImposterBonusItem,
 } from '../../types';
 import { staticFile } from 'remotion';
-import { HEADER_FONT, QuizChrome } from '../QuizChrome';
+import { HEADER_FONT, PROJECT6_HEADER_FONT, QuizChrome } from '../QuizChrome';
 import { NumberCircleBadge, useSafeSvgId } from './bonusShared';
 
 interface SpotImposterQuizProps {
@@ -283,6 +283,15 @@ export const SpotImposterQuiz: React.FC<SpotImposterQuizProps> = ({ quiz }) => {
   const timing = getQuizTiming(quiz);
   const isRevealed = frame >= timing.revealStartFrame;
   const revealLocal = Math.max(0, frame - timing.revealStartFrame);
+  const isProject6 =
+    quiz.chromeVariant === 'project6' || quiz.voiceCuePrefix === 'EP6_Q';
+  const isImpossible = quiz.difficulty === 'impossible';
+  const boxWidth = isImpossible ? 1804 : BOX_WIDTH;
+  const boxHeight = isImpossible ? 776 : BOX_HEIGHT;
+  const boxLeft = (1920 - boxWidth) / 2;
+  const boxTop = isImpossible ? 142 : BOX_TOP;
+  const padX = isImpossible ? 10 : BOX_PAD_X;
+  const padY = isImpossible ? 8 : BOX_PAD_Y;
 
   const boxEnter = spring({
     frame,
@@ -301,11 +310,11 @@ export const SpotImposterQuiz: React.FC<SpotImposterQuizProps> = ({ quiz }) => {
 
   const palette = BRAND_PALETTES[quiz.palette];
 
-  const innerW = BOX_WIDTH - BOX_BORDER * 2 - BOX_PAD_X * 2;
-  const innerH = BOX_HEIGHT - BOX_BORDER * 2 - BOX_PAD_Y * 2;
+  const innerW = boxWidth - BOX_BORDER * 2 - padX * 2;
+  const innerH = boxHeight - BOX_BORDER * 2 - padY * 2;
   const cellW = innerW / quiz.cols;
   const cellH = innerH / quiz.rows;
-  const duckSize = Math.floor(Math.min(cellW, cellH) * 0.94);
+  const duckSize = Math.floor(Math.min(cellW, cellH) * (isImpossible ? 0.90 : 0.88));
 
   const boxSwayX = Math.sin(frame * 0.012) * 5;
 
@@ -319,6 +328,7 @@ export const SpotImposterQuiz: React.FC<SpotImposterQuizProps> = ({ quiz }) => {
     <QuizChrome
       quizId={quiz.id}
       paletteKey={quiz.palette}
+      difficulty={quiz.difficulty}
       promptPrefix={quiz.promptPrefix}
       promptHighlight={quiz.promptHighlight}
       promptSuffix={quiz.promptSuffix}
@@ -331,21 +341,22 @@ export const SpotImposterQuiz: React.FC<SpotImposterQuizProps> = ({ quiz }) => {
       timerDurationFrames={timing.timerFrames}
       revealStartFrame={timing.revealStartFrame}
       voiceCuePrefix={quiz.voiceCuePrefix}
+      chromeVariant={quiz.chromeVariant}
     >
       {/* Standard PandaPop White Center Box (exact match to QuizScene.tsx) */}
       <div
         style={{
           position: 'absolute',
-          left: BOX_LEFT,
-          top: BOX_TOP,
-          width: BOX_WIDTH,
-          height: BOX_HEIGHT,
+          left: boxLeft,
+          top: boxTop,
+          width: boxWidth,
+          height: boxHeight,
           backgroundColor: '#FFFFFF',
           borderRadius: 34,
           border: `${BOX_BORDER}px solid #BFC5D0`,
           boxShadow:
             'inset 0 8px 22px rgba(0,0,0,0.18), inset 0 -4px 10px rgba(255,255,255,0.7), 0 14px 32px rgba(0,0,0,0.28)',
-          padding: `${BOX_PAD_Y}px ${BOX_PAD_X}px`,
+          padding: `${padY}px ${padX}px`,
           boxSizing: 'border-box',
           transform: `translateX(${boxSwayX}px) scale(${0.92 + 0.08 * boxEnter})`,
           opacity: boxEnter,
@@ -400,7 +411,7 @@ export const SpotImposterQuiz: React.FC<SpotImposterQuizProps> = ({ quiz }) => {
 
               const cellScale =
                 (0.75 + 0.25 * enterAlpha) *
-                (isRevealed && isImposter ? 1 + 0.22 * imposterPop : 1);
+                (isRevealed && isImposter ? 1 + 0.14 * imposterPop : 1);
 
               return (
                 <div
@@ -644,7 +655,7 @@ export const SpotImposterQuiz: React.FC<SpotImposterQuizProps> = ({ quiz }) => {
                     >
                       <NumberCircleBadge
                         num={imposterEntry.idx + 1}
-                        size={36}
+                        size={Math.max(26, Math.round(duckSize * 0.36))}
                         state="correct"
                       />
                     </div>
@@ -661,13 +672,13 @@ export const SpotImposterQuiz: React.FC<SpotImposterQuizProps> = ({ quiz }) => {
             style={{
               position: 'absolute',
               left: '50%',
-              bottom: -24,
+              bottom: -36,
               transform: `translateX(-50%) scale(${answerPop})`,
               background:
                 'linear-gradient(180deg, #FFE047 0%, #F59E0B 60%, #D97706 100%)',
               border: '5px solid #FFFFFF',
               borderRadius: 999,
-              padding: '8px 34px',
+              padding: '6px 32px',
               boxShadow: '0 10px 26px rgba(0,0,0,0.36)',
               zIndex: 35,
               whiteSpace: 'nowrap',
@@ -675,8 +686,8 @@ export const SpotImposterQuiz: React.FC<SpotImposterQuizProps> = ({ quiz }) => {
           >
             <span
               style={{
-                fontFamily: HEADER_FONT,
-                fontSize: 36,
+                fontFamily: isProject6 ? PROJECT6_HEADER_FONT : HEADER_FONT,
+                fontSize: 32,
                 color: '#FFFFFF',
                 WebkitTextStroke: '6px #7C2D12',
                 paintOrder: 'stroke fill',

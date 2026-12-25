@@ -459,6 +459,97 @@
       "durationFrames": 14028,
       "rmsDb": -15.62,
       "peakDb": -1.0
+    },
+    {
+      "id": "bgm_35",
+      "title": "Dan Lebowitz - Finding Light",
+      "sourceFilename": "Dan Lebowitz - Finding Light.mp3",
+      "publicPath": "music/bgm_35_dan_lebowitz_finding_light.mp3",
+      "rawDurationSec": 160.184,
+      "trimmedLeadSec": 2.28,
+      "trimmedTrailSec": 5.884,
+      "durationSec": 152.02,
+      "durationFrames": 9121,
+      "rmsDb": -15.5,
+      "peakDb": -1.3
+    },
+    {
+      "id": "bgm_36",
+      "title": "Everet Almond - Funk AF",
+      "sourceFilename": "Everet Almond - Funk AF.mp3",
+      "publicPath": "music/bgm_36_everet_almond_funk_af.mp3",
+      "rawDurationSec": 174.549,
+      "trimmedLeadSec": 0.18,
+      "trimmedTrailSec": 3.949,
+      "durationSec": 170.42,
+      "durationFrames": 10225,
+      "rmsDb": -15.54,
+      "peakDb": -2.11
+    },
+    {
+      "id": "bgm_37",
+      "title": "Ofshane - Meet & Fun!",
+      "sourceFilename": "Ofshane - Meet & Fun!.mp3",
+      "publicPath": "music/bgm_37_ofshane_meet_fun.mp3",
+      "rawDurationSec": 128.0,
+      "trimmedLeadSec": 0.0,
+      "trimmedTrailSec": 7.35,
+      "durationSec": 120.65,
+      "durationFrames": 7239,
+      "rmsDb": -15.5,
+      "peakDb": -2.41
+    },
+    {
+      "id": "bgm_38",
+      "title": "Patrick Patrikios - Diggy",
+      "sourceFilename": "Patrick Patrikios - Diggy.mp3",
+      "publicPath": "music/bgm_38_patrick_patrikios_diggy.mp3",
+      "rawDurationSec": 165.336,
+      "trimmedLeadSec": 0.0,
+      "trimmedTrailSec": 2.086,
+      "durationSec": 163.25,
+      "durationFrames": 9795,
+      "rmsDb": -15.52,
+      "peakDb": -2.3
+    },
+    {
+      "id": "bgm_39",
+      "title": "Quincas Moreira - Kazoom",
+      "sourceFilename": "Quincas Moreira - Kazoom.mp3",
+      "publicPath": "music/bgm_39_quincas_moreira_kazoom.mp3",
+      "rawDurationSec": 230.943,
+      "trimmedLeadSec": 0.08,
+      "trimmedTrailSec": 2.243,
+      "durationSec": 228.62,
+      "durationFrames": 13717,
+      "rmsDb": -15.51,
+      "peakDb": -4.94
+    },
+    {
+      "id": "bgm_40",
+      "title": "TrackTribe - Happy Feet",
+      "sourceFilename": "TrackTribe - Happy Feet.mp3",
+      "publicPath": "music/bgm_40_tracktribe_happy_feet.mp3",
+      "rawDurationSec": 185.208,
+      "trimmedLeadSec": 0.03,
+      "trimmedTrailSec": 8.858,
+      "durationSec": 176.32,
+      "durationFrames": 10579,
+      "rmsDb": -15.51,
+      "peakDb": -4.48
+    },
+    {
+      "id": "bgm_41",
+      "title": "half.cool - Will 2 Pwr",
+      "sourceFilename": "half.cool - Will 2 Pwr.mp3",
+      "publicPath": "music/bgm_41_half_cool_will_2_pwr.mp3",
+      "rawDurationSec": 140.371,
+      "trimmedLeadSec": 0.08,
+      "trimmedTrailSec": 8.971,
+      "durationSec": 131.32,
+      "durationFrames": 7879,
+      "rmsDb": -15.72,
+      "peakDb": -6.34
     }
   ]
 }

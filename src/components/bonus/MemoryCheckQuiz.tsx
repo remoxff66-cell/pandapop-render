@@ -7,8 +7,8 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { getQuizTiming, MemoryCheckBonusItem } from '../../types';
-import { GUESS_WORD_FONT, QuizChrome } from '../QuizChrome';
-import { NumberCircleBadge, StickerImg } from './bonusShared';
+import { GUESS_WORD_FONT, PROJECT6_HEADER_FONT, QuizChrome } from '../QuizChrome';
+import { BonusCelebrationOverlay, NumberCircleBadge, StickerImg } from './bonusShared';
 
 interface MemoryCheckQuizProps {
   quiz: MemoryCheckBonusItem;
@@ -41,6 +41,9 @@ export const MemoryCheckQuiz: React.FC<MemoryCheckQuizProps> = ({ quiz }) => {
     targetSlots.add((targetSlots.size * 7 + 1) % totalCards);
   }
 
+  const isProject6 =
+    quiz.chromeVariant === 'project6' || quiz.voiceCuePrefix === 'EP6_Q';
+  const labelFont = isProject6 ? PROJECT6_HEADER_FONT : GUESS_WORD_FONT;
   const promptPrefix = isMemorizePhase ? 'MEMORIZE' : quiz.promptPrefix;
   const promptHighlight = isMemorizePhase ? 'THE BOARD!' : quiz.promptHighlight;
 
@@ -65,14 +68,14 @@ export const MemoryCheckQuiz: React.FC<MemoryCheckQuizProps> = ({ quiz }) => {
         style={{
           position: 'absolute',
           left: '50%',
-          top: 522,
+          top: 528,
           width: 1560,
-          height: 748,
+          height: 740,
           transform: 'translate(-50%, -50%)',
           backgroundColor: '#FFFFFF',
-          border: '12px solid #BFC5D0',
-          borderRadius: 36,
-          padding: '20px 30px',
+          border: '10px solid #BFC5D0',
+          borderRadius: 34,
+          padding: '18px 26px',
           boxSizing: 'border-box',
           boxShadow: '0 18px 38px rgba(0,0,0,0.32)',
           display: 'grid',
@@ -107,10 +110,10 @@ export const MemoryCheckQuiz: React.FC<MemoryCheckQuizProps> = ({ quiz }) => {
                   : '#1E3A8A',
                 border:
                   isRevealed && isTarget
-                    ? '6px solid #22C55E'
+                    ? '5px solid #22C55E'
                     : showIcon
-                    ? '4px solid #E2E8F0'
-                    : '5px solid #FFD426',
+                    ? '3px solid #E2E8F0'
+                    : '4px solid #FFD426',
                 boxShadow:
                   isRevealed && isTarget
                     ? '0 0 24px rgba(34,197,94,0.65)'
@@ -129,7 +132,7 @@ export const MemoryCheckQuiz: React.FC<MemoryCheckQuizProps> = ({ quiz }) => {
               }}
             >
               {showIcon ? (
-                <StickerImg src={src} size={124} outlinePx={5} />
+                <StickerImg src={src} size={158} outlinePx={2} />
               ) : (
                 <div
                   style={{
@@ -141,7 +144,7 @@ export const MemoryCheckQuiz: React.FC<MemoryCheckQuizProps> = ({ quiz }) => {
                   <NumberCircleBadge num={idx + 1} size={74} state="default" />
                   <span
                     style={{
-                      fontFamily: GUESS_WORD_FONT,
+                      fontFamily: labelFont,
                       fontSize: 64,
                       color: '#FFE135',
                     }}
@@ -192,6 +195,10 @@ export const MemoryCheckQuiz: React.FC<MemoryCheckQuizProps> = ({ quiz }) => {
           </div>
         )}
       </div>
+
+      {isRevealed && (
+        <BonusCelebrationOverlay startFrame={timing.revealStartFrame} />
+      )}
     </QuizChrome>
   );
 };

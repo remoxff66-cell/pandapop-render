@@ -1,4 +1,8 @@
-import { BonusQuizItem, SpotImposterBonusItem } from '../types';
+import {
+  BonusQuizItem,
+  SpotImposterBonusItem,
+  ZoomInMysteryBonusItem,
+} from '../types';
 import { BONUS_QUIZZES_BY_ID } from './quizzes60';
 
 /**
@@ -61,11 +65,33 @@ export const SPOT_IMPOSTER_SAMPLE_QUIZ: SpotImposterBonusItem = {
   ],
 };
 
+export const ZOOM_IN_MYSTERY_SAMPLE_QUIZ: ZoomInMysteryBonusItem = {
+  kind: 'bonus',
+  bonusType: 'zoom_in_mystery',
+  id: 36,
+  difficulty: 'medium',
+  palette: 'purple',
+  promptPrefix: 'WHAT IS',
+  promptHighlight: 'ZOOMED IN?',
+  promptSuffix: '',
+  leftHeaderImageSrc: 'bonus/zoom_in/mag_icon.svg',
+  rightHeaderImageSrc: 'bonus/zoom_in/mag_icon.svg',
+  zoomImageSrc: 'bonus/zoom_in/zoom_strawberry_clue.png',
+  revealImageSrc: 'gtw_ep1/clues/007-strawberry.png',
+  correctOptionId: 2,
+  options: [
+    { id: 1, label: 'APPLE' },
+    { id: 2, label: 'STRAWBERRY' },
+    { id: 3, label: 'DONUT' },
+    { id: 4, label: 'BURGER' },
+  ],
+};
+
 /**
  * Sample Showcase containing working examples of all Bonus Quiz types using
  * the saved project folder assets (including BOTH goldfish and seahorse Emoji Math rounds,
  * Shuffle Box PNG houses + custom background, 3-Difference Spot the Difference,
- * Correct Shadow, Puzzle Pieces, and Spot the Imposter). Strictly NO sea lion.
+ * Correct Shadow, Puzzle Pieces, Spot the Imposter, and Zoom In Mystery). Strictly NO sea lion.
  */
 export const BONUS_SAMPLE_QUIZZES: BonusQuizItem[] = [
   SPOT_IMPOSTER_SAMPLE_QUIZ, // 0. Spot / Count the Imposter (Rubber Ducks)
@@ -75,4 +101,5 @@ export const BONUS_SAMPLE_QUIZZES: BonusQuizItem[] = [
   BONUS_QUIZZES_BY_ID[36], // 3B. Emoji Math: SEA + HORSE = SEAHORSE
   BONUS_QUIZZES_BY_ID[20], // 4. Find the Correct Pieces (Puzzle)
   BONUS_QUIZZES_BY_ID[16], // 5. Spot 3 Differences
+  ZOOM_IN_MYSTERY_SAMPLE_QUIZ, // 6. Zoom In Mystery
 ];

@@ -3,20 +3,32 @@ import '@fontsource/titan-one/latin-400.css';
 import '@fontsource/fredoka/latin-700.css';
 import '@fontsource/luckiest-guy/latin-400.css';
 import '@fontsource/baloo-2/latin-800.css';
+import '@fontsource/lilita-one/latin-400.css';
+import '@fontsource/bungee/latin-400.css';
 import { Composition, Folder, Still } from 'remotion';
 import {
   EPISODE_1_2_3_USED_BGM_IDS,
   EPISODE_1_AND_2_USED_BGM_IDS,
   EPISODE_1_USED_BGM_IDS,
+  PROJECT6_NEW_BGM_IDS,
 } from './audio/bgmRotation';
 import { BonusQuizScene } from './components/bonus/BonusQuizScene';
 import {
   GTW_INTRO_FRAMES,
+  P6_INTRO_FRAMES,
   PandaPopIntro,
   PandaPopIntroProps,
   PandaPopSubscribeClip,
   PandaPopSubscribeClipProps,
 } from './components/IntroVideo';
+import {
+  PROJECT6_BONUS_QUIZZES_17,
+  PROJECT6_EASY_QUIZZES,
+  PROJECT6_HARD_QUIZZES,
+  PROJECT6_IMPOSSIBLE_QUIZZES,
+  PROJECT6_MEDIUM_QUIZZES,
+  PROJECT6_QUIZZES_60,
+} from './data/project6Quizzes60';
 import {
   GTW_OUTRO_FRAMES,
   PandaPopOutro,
@@ -66,6 +78,10 @@ import {
 } from './data/project3Quizzes60';
 import { QUIZZES_60 as EP1_QUIZZES_60 } from './data/quizzes60';
 import {
+  BONUS_SAMPLE_QUIZZES,
+  ZOOM_IN_MYSTERY_SAMPLE_QUIZ,
+} from './data/bonusSampleQuizzes';
+import {
   BonusQuizItem,
   FPS,
   getQuizTiming,
@@ -73,6 +89,29 @@ import {
   TIMINGS,
   WIDTH,
 } from './types';
+
+// Project 6 — Spot the Imposter (20s Intro + 60 Quizzes @ 12s timer + 15s YouTube End Screen Outro)
+const P6_FULL_EPISODE_DURATION = calculateEpisodeFrames(
+  PROJECT6_QUIZZES_60,
+  true,
+  true,
+  true,
+  P6_INTRO_FRAMES,
+  GTW_OUTRO_FRAMES
+);
+const P6_60_DURATION = calculateEpisodeFrames(
+  PROJECT6_QUIZZES_60,
+  true,
+  false,
+  false
+);
+const P6_EASY_DURATION = calculateEpisodeFrames(PROJECT6_EASY_QUIZZES, true);
+const P6_MEDIUM_DURATION = calculateEpisodeFrames(PROJECT6_MEDIUM_QUIZZES, true);
+const P6_HARD_DURATION = calculateEpisodeFrames(PROJECT6_HARD_QUIZZES, true);
+const P6_IMPOSSIBLE_DURATION = calculateEpisodeFrames(
+  PROJECT6_IMPOSSIBLE_QUIZZES,
+  true
+);
 
 // Guess the Word — Episode 1 (21s Intro + 60 Quizzes @ 10s timer + 15s YouTube End Screen Outro)
 const GTW1_FULL_EPISODE_DURATION = calculateEpisodeFrames(
@@ -162,6 +201,7 @@ const BONUS_TYPE_LABELS: Record<BonusQuizItem['bonusType'], string> = {
   spot_imposter: 'SpotImposter',
   mystery_box: 'MysteryBox',
   memory_check: 'MemoryCheck',
+  zoom_in_mystery: 'ZoomInMystery',
 };
 
 const ALL_15_P3_BONUS_QUIZZES: BonusQuizItem[] = Object.keys(
@@ -175,11 +215,182 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* =====================================================================
-          PRIMARY: Guess the Word — Episode 1 (USA Edition)
+          PRIMARY: Project 6 — Spot the Imposter Edition
+          - 20s Intro (says 10 SECONDS while real timer runs 12s like Project 1)
+          - 60 Quizzes: 43 Spot the Imposter + 17 Bonus (3 Shadow, 3 Shuffle, 5 Zoom In, 3 Mystery Box, 3 Memory Check)
+          - 15s YouTube End Screen Outro (2 end screen video slots + center YouTube logo & Subscribe)
+          - New Lilita One textured title font, 4-star octagonal badge, left-to-right magnifier timer, emoji texture bg
+         ===================================================================== */}
+      <Composition<any, PandaPopVideoProps>
+        id="Project6-FullEpisode"
+        component={PandaPopVideo}
+        durationInFrames={P6_FULL_EPISODE_DURATION}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+        defaultProps={{
+          quizzes: PROJECT6_QUIZZES_60,
+          showLevelTransitions: true,
+          includeIntro: true,
+          includeOutro: true,
+          introTheme: 'project6',
+          introSecondsPerQuiz: 10,
+          introFramesOverride: P6_INTRO_FRAMES,
+          outroFramesOverride: GTW_OUTRO_FRAMES,
+          outroVariant: 'project6_endscreen',
+          episodeVoicePrefix: 'EP6_',
+          enableBackgroundMusic: true,
+          musicSeed: 20261226,
+          includeOnlyTrackIds: PROJECT6_NEW_BGM_IDS,
+        }}
+      />
+
+      <Composition<any, PandaPopIntroProps>
+        id="Project6-Intro-20s"
+        component={PandaPopIntro}
+        durationInFrames={P6_INTRO_FRAMES}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+        defaultProps={{
+          totalQuestions: 60,
+          secondsPerQuiz: 10,
+          theme: 'project6',
+          episodeVoicePrefix: 'EP6_',
+          musicSeed: 20261226,
+        }}
+      />
+
+      <Composition<any, PandaPopOutroProps>
+        id="Project6-Outro-EndScreen-15s"
+        component={PandaPopOutro}
+        durationInFrames={GTW_OUTRO_FRAMES}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+        defaultProps={{
+          totalQuestions: 60,
+          episodeVoicePrefix: 'EP6_',
+          musicSeed: 20261226,
+          includeOnlyTrackIds: PROJECT6_NEW_BGM_IDS,
+          watermarkVariant: 'project6',
+          outroVariant: 'project6_endscreen',
+        }}
+      />
+
+      <Composition<any, PandaPopVideoProps>
+        id="Project6-60Quizzes"
+        component={PandaPopVideo}
+        durationInFrames={P6_60_DURATION}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+        defaultProps={{
+          quizzes: PROJECT6_QUIZZES_60,
+          showLevelTransitions: true,
+          includeIntro: false,
+          includeOutro: false,
+          introTheme: 'project6',
+          episodeVoicePrefix: 'EP6_',
+          enableBackgroundMusic: true,
+          musicSeed: 20261226,
+          includeOnlyTrackIds: PROJECT6_NEW_BGM_IDS,
+        }}
+      />
+
+      <Folder name="Project6-Difficulty-Tiers">
+        <Composition<any, PandaPopVideoProps>
+          id="Project6-Tier1-Easy-Q01-to-Q12"
+          component={PandaPopVideo}
+          durationInFrames={P6_EASY_DURATION}
+          fps={FPS}
+          width={WIDTH}
+          height={HEIGHT}
+          defaultProps={{
+            quizzes: PROJECT6_EASY_QUIZZES,
+            showLevelTransitions: true,
+            introTheme: 'project6',
+            episodeVoicePrefix: 'EP6_',
+            musicSeed: 20261226,
+            includeOnlyTrackIds: PROJECT6_NEW_BGM_IDS,
+          }}
+        />
+        <Composition<any, PandaPopVideoProps>
+          id="Project6-Tier2-Medium-Q13-to-Q30"
+          component={PandaPopVideo}
+          durationInFrames={P6_MEDIUM_DURATION}
+          fps={FPS}
+          width={WIDTH}
+          height={HEIGHT}
+          defaultProps={{
+            quizzes: PROJECT6_MEDIUM_QUIZZES,
+            showLevelTransitions: true,
+            introTheme: 'project6',
+            episodeVoicePrefix: 'EP6_',
+            musicSeed: 20261226,
+            includeOnlyTrackIds: PROJECT6_NEW_BGM_IDS,
+          }}
+        />
+        <Composition<any, PandaPopVideoProps>
+          id="Project6-Tier3-Hard-Q31-to-Q48"
+          component={PandaPopVideo}
+          durationInFrames={P6_HARD_DURATION}
+          fps={FPS}
+          width={WIDTH}
+          height={HEIGHT}
+          defaultProps={{
+            quizzes: PROJECT6_HARD_QUIZZES,
+            showLevelTransitions: true,
+            introTheme: 'project6',
+            episodeVoicePrefix: 'EP6_',
+            musicSeed: 20261226,
+            includeOnlyTrackIds: PROJECT6_NEW_BGM_IDS,
+          }}
+        />
+        <Composition<any, PandaPopVideoProps>
+          id="Project6-Tier4-Impossible-Q49-to-Q60"
+          component={PandaPopVideo}
+          durationInFrames={P6_IMPOSSIBLE_DURATION}
+          fps={FPS}
+          width={WIDTH}
+          height={HEIGHT}
+          defaultProps={{
+            quizzes: PROJECT6_IMPOSSIBLE_QUIZZES,
+            showLevelTransitions: true,
+            introTheme: 'project6',
+            episodeVoicePrefix: 'EP6_',
+            musicSeed: 20261226,
+            includeOnlyTrackIds: PROJECT6_NEW_BGM_IDS,
+          }}
+        />
+      </Folder>
+
+      <Folder name="Project6-Bonus-All-17">
+        {PROJECT6_BONUS_QUIZZES_17.map((quiz) => {
+          const padId = String(quiz.id).padStart(2, '0');
+          const compId = `P6-Q${padId}-${BONUS_TYPE_LABELS[quiz.bonusType]}`;
+          return (
+            <Composition<any, { quiz: BonusQuizItem }>
+              key={`p6-b-${quiz.id}`}
+              id={compId}
+              component={BonusQuizScene}
+              durationInFrames={getQuizTiming(quiz).totalFrames}
+              fps={FPS}
+              width={WIDTH}
+              height={HEIGHT}
+              defaultProps={{ quiz }}
+            />
+          );
+        })}
+      </Folder>
+
+      {/* =====================================================================
+          ARCHIVE: Guess the Word — Episode 1 (USA Edition)
           - 21s Intro (with preview montage) + 60 Quizzes (48 Word + 12 Bonus every 5th) + 15s YouTube End Screen Outro
           - 10s Timer with Rocket emoji + starry cosmic draining bar
           - Fresh BGM (excludes Ep1/2/3 used tracks, includes famous quiz tracks bgm_30..34)
          ===================================================================== */}
+      <Folder name="GTW-EP1-Archive">
       <Composition<any, PandaPopVideoProps>
         id="GTW-EP1-FullEpisode"
         component={PandaPopVideo}
@@ -363,6 +574,7 @@ export const RemotionRoot: React.FC = () => {
           height={720}
         />
       </Folder>
+      </Folder>
 
       {/* =====================================================================
           ARCHIVE: Project 3 Superhero Edition (29s Intro + 60 Quizzes + 14s Outro)
@@ -485,6 +697,39 @@ export const RemotionRoot: React.FC = () => {
         width={1280}
         height={720}
       />
+
+      <Folder name="Bonus-Templates-All-9">
+        {[
+          { id: 'Sample-CorrectShadow', quiz: BONUS_SAMPLE_QUIZZES[1] },
+          { id: 'Sample-ShuffleBox', quiz: BONUS_SAMPLE_QUIZZES[2] },
+          { id: 'Sample-EmojiMath', quiz: BONUS_SAMPLE_QUIZZES[3] },
+          { id: 'Sample-PuzzlePieces', quiz: BONUS_SAMPLE_QUIZZES[5] },
+          { id: 'Sample-SpotDifferences', quiz: BONUS_SAMPLE_QUIZZES[6] },
+          { id: 'Sample-SpotImposter', quiz: BONUS_SAMPLE_QUIZZES[0] },
+          {
+            id: 'Sample-MysteryBox',
+            quiz: GTW_EP1_BONUS_QUIZZES.find((q) => q.bonusType === 'mystery_box')!,
+          },
+          {
+            id: 'Sample-MemoryCheck',
+            quiz: GTW_EP1_BONUS_QUIZZES.find((q) => q.bonusType === 'memory_check')!,
+          },
+          { id: 'Sample-ZoomInMystery', quiz: ZOOM_IN_MYSTERY_SAMPLE_QUIZ },
+        ].map(({ id, quiz }) => (
+          <Composition<any, { quiz: BonusQuizItem }>
+            key={id}
+            id={id}
+            component={BonusQuizScene}
+            durationInFrames={getQuizTiming(quiz).totalFrames}
+            fps={FPS}
+            width={WIDTH}
+            height={HEIGHT}
+            defaultProps={{ quiz }}
+          />
+        ))}
+      </Folder>
+
+      {/* Quick 4-Format Bonus Sampler for Project 3 */}
 
       {/* Quick 4-Format Bonus Sampler for Project 3 */}
       <Composition<any, PandaPopVideoProps>

@@ -6,15 +6,15 @@ on:
       composition_id:
         description: 'Remotion Composition ID'
         required: true
-        default: 'GTW-EP1-FullEpisode'
+        default: 'Project6-FullEpisode'
       total_frames:
         description: 'Total Frames'
         required: true
-        default: '63030'
+        default: '72060'
       output_name:
         description: 'Final MP4 File Name'
         required: true
-        default: 'pandapop_gtw_ep1_final.mp4'
+        default: 'Project6_Spot_The_Imposter_final.mp4'
 
 jobs:
   render-parts:
@@ -50,7 +50,7 @@ jobs:
           printf "%s" "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
 
       - name: Install NPM packages
-        run: npm install
+        run: npm ci || npm install
 
       - name: Render assigned frame range
         run: |
@@ -66,7 +66,7 @@ jobs:
           if [ "$START" -ge "$TOTAL" ]; then
             exit 0
           fi
-          npx remotion render "${{ github.event.inputs.composition_id }}" "part_${PART}.mp4" \
+          npx remotion render src/index.ts "${{ github.event.inputs.composition_id }}" "part_${PART}.mp4" \
             --frames="${START}-${END}" \
             --codec=h264 \
             --pixel-format=yuv420p \

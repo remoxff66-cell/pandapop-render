@@ -17,8 +17,10 @@ import { BrandBackground } from './BrandBackground';
 import {
   GUESS_WORD_FONT,
   HEADER_FONT,
+  PROJECT6_HEADER_FONT,
   renderCartoonWord,
   renderGuessWordHeaderWord,
+  renderProject6HeaderWord,
 } from './QuizChrome';
 
 export const GTW_OUTRO_FRAMES = 900; // 15.00s YouTube End Screen Outro
@@ -28,9 +30,10 @@ export type PandaPopOutroProps = {
   enableStandaloneMusic?: boolean;
   musicSeed?: number;
   excludeTrackIds?: string[];
+  includeOnlyTrackIds?: string[];
   episodeVoicePrefix?: string | null;
   watermarkVariant?: WatermarkVariant;
-  outroVariant?: 'standard' | 'gtw_endscreen';
+  outroVariant?: 'standard' | 'gtw_endscreen' | 'project6_endscreen';
 };
 
 const SCORE_TIERS = [
@@ -63,20 +66,25 @@ export const PandaPopOutro: React.FC<PandaPopOutroProps> = ({
   enableStandaloneMusic = true,
   musicSeed = 20261212,
   excludeTrackIds,
+  includeOnlyTrackIds,
   episodeVoicePrefix = '',
   watermarkVariant,
   outroVariant = 'standard',
 }) => {
   const resolvedWatermark: WatermarkVariant =
     watermarkVariant ??
-    (episodeVoicePrefix === 'EP3_'
+    (episodeVoicePrefix === 'EP6_'
+      ? 'project6'
+      : episodeVoicePrefix === 'EP3_'
       ? 'superhero'
       : episodeVoicePrefix === 'GTW1_'
       ? 'guess_the_word'
       : 'panda');
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const isEndScreen = outroVariant === 'gtw_endscreen';
+  const isEndScreen =
+    outroVariant === 'gtw_endscreen' || outroVariant === 'project6_endscreen';
+  const isP6End = outroVariant === 'project6_endscreen';
   const total = isEndScreen ? GTW_OUTRO_FRAMES : TIMINGS.outroFrames;
 
   // Dual angled arcade shutters part at start (0..26f)
@@ -200,6 +208,7 @@ export const PandaPopOutro: React.FC<PandaPopOutroProps> = ({
             outroOnly
             musicSeed={musicSeed}
             excludeTrackIds={excludeTrackIds}
+            includeOnlyTrackIds={includeOnlyTrackIds}
             episodeVoicePrefix={episodeVoicePrefix}
           />
         )}
@@ -225,7 +234,7 @@ export const PandaPopOutro: React.FC<PandaPopOutroProps> = ({
 
         <BrandBackground
           paletteKey="blue"
-          watermarkVariant="guess_the_word"
+          watermarkVariant={isP6End ? 'project6' : 'guess_the_word'}
         />
 
         {/* Rotating Sunburst Rays */}
@@ -294,8 +303,17 @@ export const PandaPopOutro: React.FC<PandaPopOutroProps> = ({
             zIndex: 20,
           }}
         >
-          {renderGuessWordHeaderWord('THANKS FOR', 'main', 66)}
-          {renderGuessWordHeaderWord('PLAYING!', 'gold', 74)}
+          {isP6End ? (
+            <>
+              {renderProject6HeaderWord('THANKS FOR', 'ice', 68)}
+              {renderProject6HeaderWord('PLAYING!', 'gold', 76)}
+            </>
+          ) : (
+            <>
+              {renderGuessWordHeaderWord('THANKS FOR', 'main', 66)}
+              {renderGuessWordHeaderWord('PLAYING!', 'gold', 74)}
+            </>
+          )}
           <div
             style={{
               display: 'flex',
@@ -321,7 +339,7 @@ export const PandaPopOutro: React.FC<PandaPopOutroProps> = ({
             />
             <span
               style={{
-                fontFamily: GUESS_WORD_FONT,
+                fontFamily: isP6End ? PROJECT6_HEADER_FONT : GUESS_WORD_FONT,
                 fontSize: 42,
                 color: '#FFE135',
                 letterSpacing: 1.5,
@@ -448,15 +466,26 @@ export const PandaPopOutro: React.FC<PandaPopOutroProps> = ({
                 background: 'linear-gradient(180deg, #FF2A22 0%, #CC100A 100%)',
                 border: '5px solid #FFD426',
                 borderRadius: 999,
-                padding: '12px 42px',
+                padding: '12px 36px',
                 transform: `scale(${subPulse})`,
                 boxShadow:
                   '0 10px 24px rgba(204,16,10,0.5), 0 0 22px rgba(255,212,38,0.45)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 14,
               }}
             >
+              <svg width="42" height="30" viewBox="0 0 24 24" style={{ flexShrink: 0 }}>
+                <path
+                  fill="#FFFFFF"
+                  fillRule="evenodd"
+                  clipRule="evenodd"
+                  d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+                />
+              </svg>
               <span
                 style={{
-                  fontFamily: GUESS_WORD_FONT,
+                  fontFamily: isP6End ? PROJECT6_HEADER_FONT : GUESS_WORD_FONT,
                   fontSize: 38,
                   color: '#FFFFFF',
                   letterSpacing: 2.2,
@@ -513,24 +542,29 @@ export const PandaPopOutro: React.FC<PandaPopOutroProps> = ({
         >
           <span
             style={{
-              fontFamily: GUESS_WORD_FONT,
-              fontSize: 40,
+              fontFamily: isP6End ? PROJECT6_HEADER_FONT : GUESS_WORD_FONT,
+              fontSize: isP6End ? 34 : 40,
               color: '#0E1F5C',
-              letterSpacing: 1.5,
+              letterSpacing: 1.4,
+              whiteSpace: 'nowrap',
             }}
           >
-            HOW MANY DID YOU GUESS RIGHT? COMMENT BELOW!
+            {isP6End
+              ? 'HOW MANY IMPOSTERS DID YOU SPOT? COMMENT BELOW!'
+              : 'HOW MANY DID YOU GUESS RIGHT? COMMENT BELOW!'}
           </span>
           <span
             style={{
               fontFamily: "'Fredoka', sans-serif",
               fontWeight: 700,
-              fontSize: 30,
+              fontSize: isP6End ? 27 : 30,
               color: '#DC2626',
               backgroundColor: '#FEF2F2',
               border: '3px solid #FCA5A5',
               borderRadius: 16,
               padding: '8px 22px',
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
             }}
           >
             {sampleComment.slice(0, typedChars)}
@@ -581,6 +615,7 @@ export const PandaPopOutro: React.FC<PandaPopOutroProps> = ({
           outroOnly
           musicSeed={musicSeed}
           excludeTrackIds={excludeTrackIds}
+          includeOnlyTrackIds={includeOnlyTrackIds}
           episodeVoicePrefix={episodeVoicePrefix}
         />
       )}
